@@ -1,0 +1,32 @@
+{
+ "name": "Hwarang Hwasal Part One · The Boy Behind the Target",
+ "short_name": "Hwarang Hwasal",
+ "lang": "en",
+ "dir": "ltr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f3ece0",
+ "theme_color": "#f3ece0",
+ "description": "The boy who can't shoot, armed with arrows nobody wanted, cuts what no one else can.",
+ "icons": [
+  {
+   "src": "../icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
