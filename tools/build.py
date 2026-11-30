@@ -261,6 +261,7 @@ a {{ color:inherit; }}
 .next {{ display:flex; flex-direction:column; gap:2px; padding:18px 20px; border:1px solid var(--rule); border-radius:12px; background:var(--sheet); text-decoration:none; }}
 .next span {{ font-family:var(--ui); font-size:13px; color:var(--soft); }}
 .next b {{ font-family:var(--display); font-weight:800; font-size:calc(var(--fs) * 1.1); }}
+.lang {{ font:600 13px var(--ui); color:var(--soft); margin-top:10px; }}
 .fin {{ text-align:center; font-family:var(--display); font-weight:800; font-size:calc(var(--fs) * 1.3); margin:2em 0 3em; }}
 
 /* sheets: table of contents, settings */
@@ -317,6 +318,7 @@ a {{ color:inherit; }}
       <button class="pill" id="tocBtn2" type="button">목차</button>
     </div>
     <p class="meta">{AUTHOR} 지음 · 34장 · 약 {round(total/10000)}만 자</p>
+    <p class="lang"><a href="en/">Read in English</a></p>
   </section>
 {chapter_html}
 </main>
@@ -327,6 +329,7 @@ a {{ color:inherit; }}
   <div class="row"><span>글자 크기</span><div class="seg"><button id="fsDown" aria-label="작게">가−</button><button id="fsUp" aria-label="크게">가+</button></div></div>
   <div class="row"><span>화면</span><div class="seg" id="themeSeg"><button data-t="">자동</button><button data-t="light">낮</button><button data-t="dark">밤</button></div></div>
   <div class="row"><span>홈 화면에 추가</span><button class="btn" id="installRow">방법 보기</button></div>
+  <div class="row"><span>언어</span><a class="btn" href="en/" style="text-decoration:none;line-height:40px">English</a></div>
 </div>
 
 <div class="toast" id="toast" role="status"><span class="msg" id="toastMsg"></span><button id="toastAct"></button><button class="x" id="toastX" aria-label="닫기">✕</button></div>
@@ -539,6 +542,7 @@ self.addEventListener('install', e => {{ e.waitUntil(caches.open(CACHE).then(c =
 self.addEventListener('activate', e => {{ e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); }});
 self.addEventListener('fetch', e => {{
   const req = e.request; if (req.method !== 'GET') return;
+  if (new URL(req.url).pathname.indexOf('/en/') !== -1) return;  // the English site has its own worker
   if (req.mode === 'navigate') {{
     // newest text when online, saved copy when offline
     e.respondWith(fetch(req).then(r => {{ const c = r.clone(); caches.open(CACHE).then(x => x.put('index.html', c)); return r; }}).catch(() => caches.match('index.html')));
