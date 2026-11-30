@@ -364,7 +364,7 @@ a {{ color:inherit; }}
 
   /* --- in-app browser fallback (when escaping did not work) --- */
   if (window.__inapp === 'kakao' || window.__inapp === 'android') {{
-    setTimeout(function(){{ toast('Opened in your phone\'s browser. If it did not open, use the menu at the top right and choose "Open in browser".', '', null, 9000); }}, 1200);
+    setTimeout(function(){{ toast('Opened in your default browser. If it did not open, use the menu at the top right and choose "Open in browser".', '', null, 9000); }}, 1200);
   }}
   if (window.__inapp === 'ios') {{
     showGuide('<b>Open this in Safari</b>This in-app browser may not remember where you stopped reading.<ol><li>Tap <b style="display:inline">⋯</b> or the share button</li><li>Choose "Open in Safari" or "Open in browser".</li></ol>', [['Copy link', copyLink], ['Read here', closeGuide]]);
@@ -400,12 +400,12 @@ a {{ color:inherit; }}
   function doInstall(){{
     if (deferred) {{ deferred.prompt(); deferred.userChoice.then(function(){{ deferred = null; }}); return; }}
     if (ios) return iosGuide();
-    showGuide('<b>Add to home screen</b><ol><li>Open the browser menu (⋮ or ≡)</li><li>Choose "Add to Home screen" or "Install app".</li></ol>', [['Don\'t show again', function(){{ LS.set('hrhs-en-install-no','1'); closeGuide(); }}], ['Close', closeGuide]]);
+    showGuide('<b>Add to home screen</b><ol><li>Open the browser menu (⋮ or ≡)</li><li>Choose "Add to Home screen" or "Install app".</li></ol>', [['Do not show again', function(){{ LS.set('hrhs-en-install-no','1'); closeGuide(); }}], ['Close', closeGuide]]);
   }}
   var shareIco = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
   function iosGuide(){{
     showGuide('<b>Add to home screen</b>Do it once and the icon opens the book like an app, right where you left off.<ol><li>Tap the share button ' + shareIco + ' at the bottom of Safari. If you cannot see it, it is inside the ⋯ button.</li><li>Choose "Add to Home Screen". Scroll down the list if you cannot see it.</li></ol>The home screen icon keeps its own reading place, so read from the icon after adding it.',
-      [['Don\'t show again', function(){{ LS.set('hrhs-en-install-no','1'); closeGuide(); }}], ['Got it', closeGuide]]);
+      [['Do not show again', function(){{ LS.set('hrhs-en-install-no','1'); closeGuide(); }}], ['Got it', closeGuide]]);
   }}
   if (ios && !standalone && !window.__inapp && LS.get('hrhs-en-install-no') !== '1' && !sessionStorageGet('hrhs-en-ios-shown')) {{
     setTimeout(function(){{ sessionStorageSet('hrhs-en-ios-shown','1'); iosGuide(); }}, 1200);

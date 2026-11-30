@@ -1,0 +1,681 @@
+{
+ "intro": "Every character from Part One, gathered in one place. These notes cover all of Part One, so read them only after you finish. Tap a picture to see it larger.",
+ "people": [
+  {
+   "id": "sol",
+   "name": "Sol",
+   "rank": "Fourteen · slave of the archery range (assigned to Girang from ch. 6) → end of Part One: indigo sash, the Cutting Bow",
+   "who": "The boy behind the target who picks up other people's missed arrows",
+   "line": "The boy who can't shoot, armed with arrows nobody wanted, cuts what no one else can.",
+   "sheets": [
+    [
+     "sol.jpg",
+     "At the start"
+    ],
+    [
+     "sol_late.jpg",
+     "End of Part One (after ch. 33)"
+    ]
+   ],
+   "facts": [
+    [
+     "His one gift",
+     "He sees the knots. When he picks up a missed arrow and looks at a knot, the head goes wet, and shot from within three paces, it cuts. He can also hand a wet arrow to someone else to shoot."
+    ],
+    [
+     "Can't do",
+     "Can't draw a longbow even halfway. Can't read; he recognizes only the few characters Damun taught him (Sol, Girang, Damun). The first time he carves his own name with his own hand is at the Oath Rock in ch. 34. He lies exactly once in Part One, to his sister."
+    ],
+    [
+     "Gear",
+     "A two-compartment basket quiver (the story calls it his bundle: one side for hit arrows pulled from the targets, the other for missed arrows picked up from the earth mound), the leather thumb ring Girang tossed him (Girang's name inside, two characters), and a ragged cloak with an ink ring painted on the back. From ch. 8 he borrows Damun's bow. That bow breaks on the day of the challenge in ch. 25 and becomes a crossbow, and in ch. 26 Old Hands takes a bow down from the highest spot on the workshop wall. An old bow that comes up to his shoulder when stood on end, with no tassel and no ornament. On the grip is a deep knife gouge someone cut on purpose, and at the bottom of it one stroke survives: the first stroke of Sol's name. Far too big for a seven-year-old. A perfect fit for Sol now."
+    ],
+    [
+     "Words and habits",
+     "<q>Just three more shots, please.</q> Counts everything. Breaths, paces, fingernails."
+    ],
+    [
+     "In Part One",
+     "Crossed over at seven and came back with a single arrow from his father. He is the only one who has ever crossed and returned, and those eyes are why his arrowheads go wet (ch. 4). He cuts the Daeachan's erupting knot with a picked-up arrow. Told that his father's arrow could cut even his sister's knot, he sets out to strike lines from the Register and open the Archive, where that arrow's whereabouts are recorded. Past the Mourning Blight and the Shame Blight, the dry arrow he shoots at Mugol's scar is caught bare-handed an inch short. <q>Come on up.</q> He sends Old Hands off with his own arrow. At the hearing an old law frees him from slavery, and he chooses his own sash color. <q>That color.</q> In the Archive he learns his father's arrow was smuggled west past Gajam Fortress on the western frontier, and he heads west."
+    ],
+    [
+     "Bow",
+     "Recorded as the Cutting Bow. A hwarang's archery has four tiers: the Grazing Bow, the Striking Bow, the Threading Bow that only the Five Precepts have reached, and above it the Cutting Bow (ch. 5). In Unrang's words, he only wrote it down that way; Sol's bow hasn't actually reached it (ch. 20)."
+    ],
+    [
+     "Eyes and body",
+     "When he looks at a knot, a single ring of ink forms around his left pupil. Mugol's rings are layered past counting. There isn't one thread on his body. Of everyone Sol has seen, only Mugol and Sol himself have no threads (ch. 21)."
+    ]
+   ]
+  },
+  {
+   "id": "bori",
+   "name": "Bori",
+   "rank": "Seventeen · slave of the range, rice-cake seller → end of Part One: slave attached to Girang's patrol",
+   "who": "Sol's sister. Looks after the gang, puts a price on everything, throws stones",
+   "line": "She takes it all. Other people's tears, she takes in. Tabs, she always collects.",
+   "sheets": [
+    [
+     "bori.jpg",
+     ""
+    ]
+   ],
+   "facts": [
+    [
+     "With Sol",
+     "Not his blood sister. They grew up in the same workshop and were handed over to the range as slaves on the same day (ch. 1)."
+    ],
+    [
+     "Her one gift",
+     "Throwing stones. She never misses. And she's a catch: a body that takes the blight of the people near her into itself (ch. 4). When she takes someone's threads, she hears the sounds they swallowed too, and every time, her own knot slides down."
+    ],
+    [
+     "Can't do",
+     "Archery. Showing weakness. In ch. 20, for the first time: <q>Look at it for me.</q> <q>I'm scared to look alone.</q>"
+    ],
+    [
+     "Gear",
+     "An indigo headband tied low, right down to her brows; a tab ledger (she can read but can't write, so every line is a picture; the row of empty circles on the first page is for things someone left her in secret, and on the day of the funeral she draws a hand inside one); a basket of rice cakes; and the stone always in her fist."
+    ],
+    [
+     "Words",
+     "<q>I don't tell Sol to come.</q> <q>He just comes.</q> <q>Name the price before you give the order!</q> <q>You're supposed to say your sister's the best.</q>"
+    ],
+    [
+     "Under the headband",
+     "Under the headband, on her forehead, is a knot. It's other people's blight tangled hundreds of layers deep, so even Sol's arrow has nowhere to go in (ch. 4). It started two finger-joints above her brows and crept down a fingernail's width with every fight, until on Lantern Night a single breath from Mugol pushed it past her brows. End of Part One: three finger-joints from her neck. A knot moves from the forehead past the brows to the neck, the collarbone, the chest, and when it reaches the solar plexus, you cross over."
+    ],
+    [
+     "In Part One",
+     "She climbs down into the well (ch. 8), grabs a snare bare-handed at the mountain hut (ch. 9), and in the tomb hears the voices inside the Mourning Blight and stops it by calling Unrang's name (ch. 19). She sends letters to the people in her tab ledger, calling them to Seorabeol. She meant them as witnesses for the hearing, but on Lantern Night they raise lanterns. Every tab was paid in full with the lanterns raised that night."
+    ]
+   ]
+  },
+  {
+   "id": "giran",
+   "name": "Girang",
+   "rank": "Seventeen · True Bone, son of the Daeachan · ranking board: forty-eighth → twenty-first",
+   "who": "A prodigy archer, the only one under twenty among the fifty",
+   "line": "A bow that has never missed, so it can never become Sol's arrow. It becomes Sol's hand instead.",
+   "sheets": [
+    [
+     "giran.jpg",
+     ""
+    ]
+   ],
+   "facts": [
+    [
+     "His one gift",
+     "Never misses. A Striking Bow with a plaque on the ranking board. He takes the arrows Sol has made wet and shoots with his eyes closed, guided only by the spot Sol calls out (the handoff). <q>Chest. Two. Three.</q>"
+    ],
+    [
+     "Can't do",
+     "Lighting a fire. Saying what he means. Missing on purpose."
+    ],
+    [
+     "Gear",
+     "A longbow taller than a man; arrows with purple fletching and one white stripe (the Daeachan house mark); and one red-fletched arrow from the first day (the arrow Sol used to cut the Daeachan's knot. He picked it up that day and carries it in his quiver, never once shot)."
+    ],
+    [
+     "Words",
+     "<q>That wasn't a compliment.</q> <q>I didn't.</q> <q>If you're wrong, it's your fault.</q> When someone sees through him, his ears go red."
+    ],
+    [
+     "In Part One",
+     "<q>I shot it</q> saves Sol's wrist. In the stone chamber of the tomb he calls Sol by name for the first time: <q>Sol!</q> He goes down on his knees twice before Mugol, and on Lantern Night Sol calls his name for the first time: <q>Girang!</q> In the challenge he skips twenty-seven places to become twenty-first. At the hearing he tells his father it was Sol who shot that day. As for the punishment for lying: <q>I will accept it gladly.</q> On the ridge of his first patrol he saw an Oath Rock and walked past it, but at the Oath Rock on the western ridge in ch. 34 he carves his name beside Sol's. <q>I told you I'd choose who carves beside me.</q>"
+    ],
+    [
+     "Off-limits",
+     "His older brother. A house where his father only ever looked at his brother."
+    ]
+   ]
+  },
+  {
+   "id": "damun",
+   "name": "Damun",
+   "rank": "Sixteen · Head-rank Six apprentice",
+   "who": "A bookworm who knows all three hundred articles of the regulations by heart, with a bow that couldn't hit a chicken",
+   "line": "The misses of a boy who has never hit a single shot in his life fill the whole gang's quiver.",
+   "sheets": [
+    [
+     "damun.jpg",
+     ""
+    ]
+   ],
+   "facts": [
+    [
+     "His one gift",
+     "He sets up the play. He reads the order of things: the twelve verses of the funeral song, the Shame Blight's hiding place."
+    ],
+    [
+     "Can't do",
+     "Archery. The tassel he tied to his bow at fifteen came off within a year. His form is flawless, his string sounds right, and still he doesn't hit."
+    ],
+    [
+     "Gear",
+     "A brush case and tool pouch at his waist; a thick notebook under his arm (he tore it up himself on the day of the challenge, and Aran spent the night picking up the pieces and gluing them back together); a crossbow made from his own broken bow laid crosswise (he had only ever drawn it on paper for three years, and Old Hands built it in one night)."
+    ],
+    [
+     "Words",
+     "<q>I'll take that as encouragement.</q> <q>That's not in the regulations, so I wouldn't know!</q>"
+    ],
+    [
+     "In Part One",
+     "In the challenge the Shame Blight swallows him and turns his face into a white mask. With the crossbow he lands the first hit of his life. <q>One.</q> At the hearing, mocked by an Elder, he recites Article 113 (an apprentice ranked in the top fifty on the ranking board may free one slave in his own name). Sol was the reason he entered the challenge. He leaves that article for Bori."
+    ]
+   ]
+  },
+  {
+   "id": "aran",
+   "name": "Aran",
+   "rank": "Sixteen · apprentice · real name Arslan",
+   "who": "Asks, gets it wrong, makes noise, and goes quiet when it counts",
+   "line": "<q>Sure, I'm a Westerner. Half.</q> He can't keep a beat, so the song that binds everyone else can't catch him.",
+   "sheets": [
+    [
+     "aran.jpg",
+     ""
+    ]
+   ],
+   "facts": [
+    [
+     "His one gift",
+     "From horseback he looses five arrows in one breath (out of five, one hits). He can't keep a beat, so the Mourning Blight's song doesn't catch him. He draws eyes and ears with his bead string and his drum."
+    ],
+    [
+     "Can't do",
+     "Rhythm, counting, reading, sitting still."
+    ],
+    [
+     "Gear",
+     "A short, sharply recurved Western bow; a teal cloth wound around his waist like a sash; a string of glass beads (where beads broke, he tied on a coin from Bori's ledger, Damun's brush cap and the stopper of Muae's gourd); and a drumstick he quietly took from the big drum on Lantern Night."
+    ],
+    [
+     "Words",
+     "<q>This is my procession now!</q> <q>Thirteen!</q> <q>Wait, the thing we beat was the weakest one?</q>"
+    ],
+    [
+     "In Part One",
+     "He turns the Mourning Blight's procession around with the clatter of his beads, and on Lantern Night flips jeers into real laughter with a hopelessly off-beat drum and a <q>free rice cakes</q> sales pitch. His father, a Westerner, died on the road and never got a funeral. On the day of the funeral in the tomb village, Aran sings his father's name into the funeral song (ch. 20)."
+    ]
+   ]
+  },
+  {
+   "id": "muae",
+   "name": "Muae",
+   "rank": "Age unknown · wandering monk",
+   "who": "A monk who is always drunk",
+   "line": "One verse, and everything within ten paces freezes.",
+   "sheets": [
+    [
+     "muae.jpg",
+     ""
+    ]
+   ],
+   "facts": [
+    [
+     "His one gift",
+     "Song. Sung wide, it freezes everything within ten paces, friend or foe. Sung narrow, it only works on things that breathe (ch. 9)."
+    ],
+    [
+     "Can't do",
+     "Sobriety. His hands shake, and a drink makes them stop (ch. 23)."
+    ],
+    [
+     "Gear",
+     "A bamboo hat and monk's robe; the gourd at his waist (from ch. 23 its stopper is a wooden one Sani carved for him); and after the tomb, a strip of cloth wound around his throat."
+    ],
+    [
+     "Words",
+     "<q>Just once!</q> He calls Unrang <q>a bore who's never bought me a single drink</q>."
+    ],
+    [
+     "Old ties",
+     "The white thing recognizes him. <q>...Still drunk, I see.</q> What lies between them is not revealed in Part One. He and Old Hands once sat together in silence over one gourd and two cups (ch. 24). Unrang chooses his words carefully only in front of Muae."
+    ],
+    [
+     "In Part One",
+     "He tells Sol what happened that night when Sol was seven and about his father's arrow, and lets Sol's story slip to Unrang (ch. 4). In the tomb he coughs up blood drowning out the Mourning Blight's song and spends his voice completely, so on Lantern Night only blood comes out. At Old Hands' funeral his voice returns, and he leads the funeral song, hoarse. Nobody has asked why he is following them west."
+    ]
+   ]
+  },
+  {
+   "id": "unrang",
+   "name": "Unrang",
+   "rank": "Twenty-seven or twenty-eight · fifth of the Five Precepts, the hwarang of Choice",
+   "who": "Strength that is straight and true",
+   "line": "A man who walks around with his bow unstrung. String it all the way once, and he stops something the size of the sky with three arrows.",
+   "sheets": [
+    [
+     "unrang.jpg",
+     ""
+    ]
+   ],
+   "facts": [
+    [
+     "His one gift",
+     "Choice (擇): the one who chooses. Even shooting through a crowd, he hits only what he chose. A Threading Bow, a tier only the Five have reached. He can bind and hold even a great blight, but he can't finish it."
+    ],
+    [
+     "Can't do",
+     "Cutting. Changing his expression."
+    ],
+    [
+     "Gear",
+     "A bow with the string unhooked and wound around the stave; a golden tassel (he tied it on at Old Hands' funeral and left it there, and his bow has had no tassel since); Maru's red tassel tucked inside his robe. A crane crest painted in ink on the back and left breast of his clothes."
+    ],
+    [
+     "Words",
+     "<q>That boy's name is Sol.</q> <q>I know. ... And I carved it again.</q> <q>If even one had been missing.</q> <q>Go on up. I'm coming up too.</q>"
+    ],
+    [
+     "In Part One",
+     "He calls Sol out from behind the target, has him cut a blight-fed, and records what he saw. He brings up the old law that striking one line from the Register opens the Archive door (ch. 5). Seven years ago he stopped his sworn partner Maru with eleven arrows and scraped Maru's name off the rock; in the tomb he carves that name again (ch. 20). On Lantern Night he strings his bow all the way for the first time and, alone, freezes the Shame Blight, woven from thousands upon thousands of fingers, in place. Every time his three arrows pin its two fists and its torso, there is a roar like the sky splitting open. When the fight ends he is back beside the king's carriage, which he left all night, so he never comes face to face with Mugol. <q>I wasn't even there.</q>"
+    ]
+   ]
+  },
+  {
+   "id": "son",
+   "name": "Old Hands",
+   "rank": "Old slave of the range · mends target frames and bows",
+   "who": "A man called by his hands instead of his name",
+   "line": "Hands that spent a lifetime mending other people's bows, and the first shot they ever loosed for themselves.",
+   "sheets": [
+    [
+     "son.jpg",
+     ""
+    ]
+   ],
+   "facts": [
+    [
+     "Hands",
+     "His hands are covered in scars, so the range kids call him Old Hands. He's the slave who mends the target frames, and in a workshop at the end of the alley behind the range he repairs bows and whittles arrows. For forty years, the bows of all five of the Five Precepts and all fifty on the ranking board passed through these hands. He has never once carved his own name (ch. 31-32)."
+    ],
+    [
+     "Words",
+     "<q>I mend bows.</q> <q>The hand has to lead the bow.</q> <q>It flew straight. That's all that matters.</q> Never more than a few words, and never makes a show of what he's done."
+    ],
+    [
+     "In Part One",
+     "For seven years he helps the two kids from where they can't see (winter firewood, fresh thatch, a new handle and bottom for the basket, three old arrows outside the shed). He straightens Sol's fingers one by one and fixes his grip on the bow (ch. 13). He builds Damun's crossbow, and takes down for Sol the bow that hung highest on the workshop wall. On Lantern Night he arrives late and is the only one to draw blood from Mugol, one arrow to the cheek. When Mugol sends his long-hidden knot plunging, he says <q>Shoot,</q> and when it binds again even after the cut, he asks to be sent off. He goes with Sol's arrow (ch. 31). At a slave's funeral, hwarang and apprentices lay down their bows, Unrang ties on his golden tassel, and Muae leads the funeral song (ch. 32)."
+    ],
+    [
+     "Secret",
+     "Seven years ago he was the craftsman who whittled arrows in Sol's father's workshop. He hid that night. He was not a slave to begin with. When the two kids were handed over to the range as slaves, he walked into the range of his own accord that winter and pressed his handprint onto a slave contract (revealed in the Archive in ch. 34). Right in the middle of his chest, he kept an old, long-settled knot covered and hidden."
+    ]
+   ]
+  },
+  {
+   "id": "mugol",
+   "name": "The white thing · Mugol",
+   "rank": "Age unknowable · calls himself a farmer",
+   "who": "The most frightening thing in this story. Also the gentlest-looking",
+   "line": "He just sits there without lifting a hand, and every knot around him drops.",
+   "sheets": [
+    [
+     "mugol.jpg",
+     ""
+    ]
+   ],
+   "facts": [
+    [
+     "What he does",
+     "One word from him and knots drop; he takes the knot out of a crossed person's chest and eats it. He counts by folding down his fingers one at a time, like a laborer counting his wages. He comes to places where a big blight has set the stage, harvests only what's ripe, and waits for the unripe to ripen. Everyone who died that day is recorded as killed by that blight, so his name is not in the Register (ch. 22)."
+    ],
+    [
+     "Eyes",
+     "Ink rings layered like tree rings, too many to count. <q>You have the same eyes.</q> The same eyes as Sol's single ring."
+    ],
+    [
+     "Body",
+     "White clothes, bare feet. He makes no sound when he walks, and the grass turns black and dies in every footprint. No threads, no knot, so Sol's arrowheads don't go wet. In the middle of his chest is a round, old scar: the mark of an arrow that went clean through. The flesh has healed, but inside it is dark. Sol's dry arrow was caught bare-handed an inch short."
+    ],
+    [
+     "Words",
+     "<q>The field has ripened nicely.</q> <q>When will you ripen?</q> <q>A pity.</q> <q>Not yet.</q> <q>Come on up.</q> <q>I'm a farmer. The field will ripen again.</q>"
+    ],
+    [
+     "In Part One",
+     "The workshop wall seven years ago, the mountain hut, the harvest at the tomb, Lantern Night. The Mourning Blight, too, was a field he planted seven years ago. On Lantern Night he watches from the eaves the whole time, then comes down and, without slowing or looking back, drops the gang to their knees one by one just by walking past. Before Bori, ripening most deliciously of all, his hand reaches out on its own, and he wrenches it back with his other hand and holds himself in. <q>Not yet. She's not ripe.</q> Before Old Hands, who drew blood from his cheek, he doesn't hold back and drops the old man's knot, but Old Hands goes with Sol's arrow before he can be eaten. Mugol leaves by the west gate, the mourners left weeping behind him."
+    ]
+   ]
+  },
+  {
+   "id": "daeachan",
+   "name": "The Daeachan",
+   "rank": "In his fifties · True Bone, highest seat in the range pavilion",
+   "who": "A father who lost his eldest son and can't bear to look at the one who's left",
+   "line": "<q>Why did you have to be the one left?</q> With those words, his own knot plunged to just above his solar plexus.",
+   "sheets": [
+    [
+     "daeachan.jpg",
+     ""
+    ]
+   ],
+   "facts": [
+    [
+     "Knot",
+     "Just below the collarbone, the size of a fist. The biggest Sol had seen in seven years. The grass around his seat turns yellow and dies."
+    ],
+    [
+     "Eruption",
+     "Thousands of strands punch through the pavilion roof, and the threads lift his body a span off the ground. Black spreads through both eyes. The first blight in Part One that anyone can see."
+    ],
+    [
+     "Gear",
+     "A purple sash with a gold ring, a broken teacup."
+    ],
+    [
+     "Words",
+     "<q>Your brother would have put both arrows through one hole.</q> <q>Even so, he is a slave.</q> <q>...It wasn't a shot. It was a rescue.</q>"
+    ],
+    [
+     "In Part One",
+     "Ch. 1-3: his knot erupts and is cut by Sol's picked-up arrow. Girang covers for Sol with <q>I shot it.</q> Ch. 32-33: he petitions to take Sol into his household as a slave, then withdraws it himself after hearing his son's confession. Ch. 34: as the gang sets out, a servant hauls up several hundred missed arrows. <q>His lordship said to throw these away.</q>"
+    ]
+   ]
+  },
+  {
+   "id": "elders",
+   "name": "Two Elders",
+   "rank": "Former third of the Five Precepts / the oldest Elder, past ninety",
+   "who": "The two of the seven Elders who act on their own in Part One",
+   "line": "One broke protocol and stood up. The other kept silent to the very end, then asked a name.",
+   "sheets": [
+    [
+     "elders.jpg",
+     ""
+    ]
+   ],
+   "facts": [
+    [
+     "The seven Elders",
+     "Each once stood at the summit of his own path. Only one, the former member of the Five, got there by the bow. White beards, gold rings at the waist, no bows. Six sit at the hearing, and the one empty seat is draped in white cloth. Three side with the Daeachan, two with Unrang, and one is anyone's guess (ch. 32-33)."
+    ],
+    [
+     "The former Five",
+     "Third of the Five Precepts on Lantern Night forty years ago. When a single crossed clown killed more than thirty people in one night, and nine hwarang sent to stop it died, he shot all night and brought it down at dawn. That is why it never went into the Register. Now an Elder, his back still ramrod straight. He is the one who shook his head and said the Lantern Festival could not be stopped."
+    ],
+    [
+     "Lantern Night",
+     "When the Shame Blight's mask looks down at him and says <q>Come now, laugh, young master,</q> he snatches the bow from the hwarang guard beside him and draws it to full. Trading shots with Unrang on the rooftop to freeze the Shame Blight, he splits his fingers on the eleventh arrow. <q>...But I finished it. How...</q> Caught in the Shame Blight's hand, he falls onto the stone road before Wolseong Palace and never moves again. The other six Elders kept to their seats, as protocol required (ch. 28)."
+    ],
+    [
+     "The oldest Elder",
+     "Past ninety. Barely speaks, and has never once spoken first at a hearing. At the hearing in ch. 33 he asks first, for the first time. <q>What is your name?</q> <q>Let us use the old law. You said it is a law never used. Use it today, and it becomes a law that has been used.</q> When the Elders argue over the sash color, he asks Sol, <q>Is there a color you wish to wear?</q> Sol points to his sister's headband. <q>Indigo, deep and blue as the sea. A color that belongs to no rank. Let it be that.</q>"
+    ]
+   ]
+  },
+  {
+   "id": "rival21",
+   "name": "The Twenty-first",
+   "rank": "Nearly thirty · True Bone, twenty-first on the ranking board → gives up his plaque to Girang",
+   "who": "A bow that drives arrows home by sheer force. A senior who can lose and still smile",
+   "line": "<q>Not every purple sash is the same purple.</q> Then he took down his plaque and handed it over.",
+   "sheets": [
+    [
+     "rival21.jpg",
+     ""
+    ]
+   ],
+   "facts": [
+    [
+     "Bow",
+     "Drives all three arrows deep into the red center of an oak target faced with three layers of oxhide (ch. 25). It's a target that bounces off any arrow that is merely accurate, so his is a bow with power behind it."
+    ],
+    [
+     "The challenge",
+     "Seventeen-year-old Girang, only a year in the top fifty, skips twenty-seven places and picks him. He smiles at Girang. <q>Not every purple sash is the same purple.</q> When Girang's second and third arrows split the nocks of the arrows before them, he stares at the target a long while, then takes his plaque off the ranking board and hands it over (ch. 25)."
+    ],
+    [
+     "Lantern Night",
+     "Before anyone notices, he is standing beside Girang. Without a word the two take turns shooting to freeze the lesser blights, and Sol cuts them (ch. 28)."
+    ],
+    [
+     "Name",
+     "His name never appears in Part One."
+    ]
+   ]
+  },
+  {
+   "id": "sangmun",
+   "name": "The Mourning Blight",
+   "rank": "Crossed seven years ago, rose a year ago · great blight · the tomb village",
+   "who": "A great blight that leads a funeral procession. Its old name: Maru",
+   "line": "A man who never got to give his own little brother a funeral rose up to hold everyone else's funerals for them.",
+   "sheets": [
+    [
+     "sangmun.jpg",
+     ""
+    ]
+   ],
+   "facts": [
+    [
+     "What it does",
+     "Sends the husks of the dead back to each house to gather their families' threads. When it sings the lead line of the funeral song, the village sings the answer, and with every answer they take one step toward the grave. Only Aran, who can't keep a beat, isn't caught."
+    ],
+    [
+     "Body",
+     "A black hemp mourning robe pulled over it from the head down, a robe woven of threads. Under the hemp there is only darkness, no face to see. A black banner flaps behind it, and many voices come from inside the robe."
+    ],
+    [
+     "Knot",
+     "In the center of the chest, bigger than two fists. Eleven rusted arrowheads ring it, and seven years have not healed where they went in. Unrang's eleven arrows from seven years ago."
+    ],
+    [
+     "The face it had",
+     "Maru. An apprentice who smiled easily, a red tassel on the tip of his bow. Every day he carried porridge to his ten-year-old brother, shut in a plague hut, and when he lost his brother and was forbidden even a funeral, he sang the funeral song alone and crossed over. Unrang's sworn partner. <q>Even in death, we go together, Unrang.</q> <q>We said we'd go together, didn't we?</q>"
+    ],
+    [
+     "In Part One",
+     "Ch. 15-20. The gang's skill alone could never win. Four strokes of luck stacked up: a knot not yet ripe, wounds not yet healed, the sun rising right on time, and its stopping at Unrang's name. Through that gap, Girang shoots the arrow Sol made wet, eyes closed. The last line of the Register is struck out for the first time."
+    ]
+   ]
+  },
+  {
+   "id": "mangsin",
+   "name": "The Shame Blight",
+   "rank": "Forty years · great blight · the main avenue of Seorabeol on Lantern Night",
+   "who": "A giant grown from pointing fingers",
+   "line": "Every finger that points and laughs at someone who falls sends out a thread. Thousands of those hands rose up.",
+   "sheets": [
+    [
+     "mangsin.jpg",
+     ""
+    ]
+   ],
+   "facts": [
+    [
+     "What it does",
+     "When someone falls, laughter spreads and fingers go up. A thread shoots from each finger and drops the fallen person's knot, and the face of whoever pointed hardens into a grinning white mask. The white masks trip the next person."
+    ],
+    [
+     "Body",
+     "A giant made of threads from thousands of fingers along the avenue, risen into the sky and tangled together. Taller than the roofs of Wolseong Palace. Its whole body is pointing hands, and at the top, a single white mask of real wood."
+    ],
+    [
+     "Knot",
+     "It slides through the body toward wherever no one is looking. With thousands looking up from every side, the only place left to hide is the inside of the mask. Several times bigger than the Mourning Blight's."
+    ],
+    [
+     "Origin",
+     "Lantern Night forty years ago, a clown in a white mask. He lived on laughter by mimicking people who limped and people who stuttered. When someone pulled his mask off as a prank, a burned face showed underneath, and people laughed. Exactly what the clown had done to others all his life."
+    ],
+    [
+     "In Part One",
+     "Ch. 24-29. In the challenge it turns Damun's face into a white mask. On Lantern Night the twelve patrol hwarang who aren't on the ranking board fall first. Unrang strings his bow all the way for the first time and holds it, and the Elder who was once third of the Five dies in its hand. The people who came at Bori's letters raise their lanterns first, the crowd on the avenue follows, and everyone looks up at their own lantern. The knot slides down to the heels, where nobody is looking anymore, and in that gap Damun's crossbow cuts it. <q>One.</q>"
+    ]
+   ]
+  },
+  {
+   "id": "ferry",
+   "name": "The Ferryman and Yeoul",
+   "rank": "About sixty · ferryman at the crossing / about sixteen · his daughter",
+   "who": "A father who crossed over under a false charge, and the daughter who inherited his boat",
+   "line": "Only hatred was left, and still he never let go of his daughter's wrist.",
+   "sheets": [
+    [
+     "ferry.jpg",
+     ""
+    ]
+   ],
+   "facts": [
+    [
+     "The ferryman",
+     "A man who never let go of his oar, even while an official beat him. He is tied up on a false charge of stealing a silver sash the official threw into the river with his own hands. Sol cuts his knot, but when nobody unties the rope, he ties it back up himself."
+    ],
+    [
+     "After crossing",
+     "His eyes go jet black, and with the hands that gripped an oar for forty years he weaves an oar out of threads. Four boatmen who rush him are flung away in a single stroke."
+    ],
+    [
+     "Yeoul",
+     "A couple of years older than Sol. Dragged along by her crossed father, she digs in her heels. After her father is sent off, she ferries the gang across in his boat. They are her first passengers, and she takes no fare. She comes back on Lantern Night and drums with Aran. At the hearing she testifies: <q>My father went with the arrow that boy handed over. I am grateful for that.</q>"
+    ],
+    [
+     "Gear",
+     "One of Girang's arrows, found in the ferryman's robe. Purple fletching with one white stripe."
+    ],
+    [
+     "In Part One",
+     "Ch. 10-12. The rule <q>cut it before they cross, and they live</q> fails for the first time. Even after the cut, if you tie it again with your own hands, you cross. Cutting after the crossing doesn't save. It sends off."
+    ]
+   ]
+  },
+  {
+   "id": "sani",
+   "name": "Sani's Family",
+   "rank": "Five · Sani / the mother who came back · grandmother · the village chief's grandson",
+   "who": "A boy who follows his mother when she comes back every night",
+   "line": "Pat, pat, pat. Fifty pats, and his mother's hand never once lost the beat.",
+   "sheets": [
+    [
+     "sani.jpg",
+     ""
+    ]
+   ],
+   "facts": [
+    [
+     "Sani",
+     "Where his two front teeth fell out, new ones are half grown in. His knot is two fingers from his solar plexus. <q>Mom, guess where my front teeth went?</q>"
+    ],
+    [
+     "The mother who came back",
+     "White clothes, a husk that is all threads inside. A line runs from her back to the grave. Threads from her fingertips wrap Sani's knot like a cocoon, so no arrow can reach it until Sani lets go himself."
+    ],
+    [
+     "Grandmother and the chief's grandson",
+     "The grandmother sings the forbidden funeral song for Damun from beginning to end. The chief's grandson is the boy who sneaked over behind his grandfather's back to tell them, <q>That wasn't a person laughing.</q>"
+    ],
+    [
+     "In Part One",
+     "Ch. 15-17. Sani lets go of his mother with his own hands. On Lantern Night he comes back riding on the chief's grandson's back, holding a fish lantern."
+    ]
+   ]
+  },
+  {
+   "id": "snare",
+   "name": "The Old Man of the Mountain Hut",
+   "rank": "A crossed hunter · fell blight of the mountain hut (the gang took it for a lesser blight)",
+   "who": "An old man who lays twenty-two snares across a mountainside without getting up",
+   "line": "Three grown men were hanging upside down from trees within three breaths. He was sitting there, twisting snares.",
+   "sheets": [
+    [
+     "snare.jpg",
+     ""
+    ]
+   ],
+   "facts": [
+    [
+     "What he does",
+     "Twists black threads into snares. Under fallen leaves, at the foot of trees, at every bend in the path: twenty-two. When one catches an ankle, the whole person ends up hanging from a tree."
+    ],
+    [
+     "Body",
+     "Pitch-black eyes with no whites, a chest that doesn't rise or fall. Two hunters' arrows stuck in his shoulder, but no blood. Every hit shortens the breaths he stays frozen. He is getting used to arrows."
+    ],
+    [
+     "In Part One",
+     "Ch. 9. All twenty of Girang's arrows hit, and all twenty bounce off. Even Muae's song only half takes. When Bori grabs a snare bare-handed, he stands up for the first time. It's the gang's first big defeat, and the white thing comes, reaches into his chest, pulls out the knot and eats it. Only in ch. 23 do they learn that a thing hwarang arrows can't bring down, one it takes the Five Precepts to lay low, is called a fell blight. In that same ch. 23, the gang finishes off a lesser blight in the Seorabeol market in five breaths, without breaking stride."
+    ]
+   ]
+  },
+  {
+   "id": "extras",
+   "name": "Supporting Cast",
+   "rank": "From left · Sol's father · the Daeachan's steward · the woman at the well · Dallae · Littlest",
+   "who": "People who appear in only a scene or two but need a face",
+   "line": "From the bowyer on a rainy night seven years ago to five-year-old Littlest clamping both hands over his mouth.",
+   "sheets": [
+    [
+     "extras.jpg",
+     ""
+    ]
+   ],
+   "facts": [
+    [
+     "Sol's father",
+     "A bowyer. On the rainy night in ch. 1 he refuses a demand to hand over the secret of his bows to guests from across the sea. <q>I made them to protect the people of this country.</q> Weeping, he shoots seven-year-old Sol, who has crossed over, brings him back, and is dragged away. The bow he held that night is the one Old Hands gives Sol in ch. 26. In the Archive ledger in ch. 34 he appears with no name, only as <q>workshop owner</q>, and where he went is not recorded."
+    ],
+    [
+     "The Daeachan's steward",
+     "End of ch. 2: <q>When a slave lays a hand on a bow, the law is to cut off the wrist.</q> <q>If he shot a True Bone, it's the neck.</q> At the start of ch. 3, Girang's <q>I shot it</q> stops his hand."
+    ],
+    [
+     "The woman at the well",
+     "Ch. 7-8, about thirty. Her husband went to market in spring and still hasn't come back after three months. She sits on the rim of the well hugging the bucket he carved for her, and every time footsteps make her face light up and then fall, her knot drops another notch. The blight-fed of the first mission in Part One."
+    ],
+    [
+     "Dallae",
+     "The charcoal burner's daughter whose knot Sol cut at Unrang's public test in ch. 5. All she had was a sack of charcoal, so she held it out to Bori. On Lantern Night she and her father are the first in Seorabeol to raise their lanterns, and at the hearing she stands at the head of the witness line. Bori closes her tab: <q>Already paid in full. With the lantern you raised that night.</q>"
+    ],
+    [
+     "Littlest",
+     "The youngest of the range slave kids, five years old. Calls Sol <q>Boss</q>. He chatters away, <q>Boss shot it. I saw!</q> until one word from Bori, that there might be no rice-cake scraps for him, makes him clamp both hands over his mouth."
+    ]
+   ]
+  }
+ ],
+ "crests": {
+  "lead": "A crest anyone can recognize at a glance from far off, even without reading. One beast inside a ring of beads, like the beaded rim of a roof-end tile. A single solid bead tells the rank.",
+  "sub": "Five in the realm, first through fifth. The same ring each time; only one bead position and one beast change.",
+  "note": "Of the five large beads on the ring, the position of the one solid bead marks the rank. The top is first, and going clockwise, the upper left is fifth. The only member of the Five Precepts who shows his face in Part One is Unrang, the fifth, and his crest is the crane.",
+  "items": [
+   {
+    "img": "crest_sin.jpg",
+    "name": "Faith · Deer",
+    "rank": "First · 信",
+    "line": "A beast that never forgets a kindness and always repays it. The antlers come from the deer-antler ornaments on Silla's gold crowns: crown-like antlers, fit for the first rank.",
+    "who": "Whereabouts unknown in Part One. Even Unrang doesn't know."
+   },
+   {
+    "img": "crest_hyo.jpg",
+    "name": "Filial Piety · Carp",
+    "rank": "Second · 孝",
+    "line": "The fish from the tale of the devoted son who broke the midwinter ice to catch a carp for his sick mother. Shown leaping, body curved.",
+    "who": "Like the first, whereabouts unknown."
+   },
+   {
+    "img": "crest_yong.jpg",
+    "name": "Courage · Tiger",
+    "rank": "Third · 勇",
+    "line": "A beast that never backs down. Crouched low, head raised, roaring, about to spring.",
+    "who": "The current third is in the north. The third of forty years ago is the Elder who took up a bow on Lantern Night."
+   },
+   {
+    "img": "crest_chung.jpg",
+    "name": "Loyalty · Hawk",
+    "rank": "Fourth · 忠",
+    "line": "A hunting hawk that returns to its master and chases lost prey to the end. Shown diving.",
+    "who": "On the western frontier. At the end of ch. 34, the one who lit up the western sky six days' journey away."
+   },
+   {
+    "img": "crest_taek.jpg",
+    "name": "Choice · Crane",
+    "rank": "Fifth · 擇",
+    "line": "Picks one fish out of a whole school and strikes it in a single stab. Shown standing on one leg.",
+    "who": "Unrang. Keeps his bow unstrung. Even shooting through a crowd, he hits only what he chose."
+   }
+  ]
+ }
+}
