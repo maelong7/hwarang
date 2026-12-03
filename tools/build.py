@@ -31,6 +31,8 @@ CAST = json.load(open(_cast_path, encoding='utf-8')) if os.path.exists(_cast_pat
 if CAST and not pic('cast/sol.jpg'): CAST = None
 
 total = sum(len(i[1]) for c in chapters for i in c['items'] if i[0] != 'brk')
+_gz_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'giscus.json')
+GISCUS = json.load(open(_gz_path, encoding='utf-8')) if os.path.exists(_gz_path) else None
 
 toc_items = ''.join(
     f'<li><a href="#ch{c["n"]}" data-ch="{c["n"]}"><span class="tn">{c["n"]}</span>'
@@ -40,6 +42,8 @@ if CAST:
     toc_items += '<li><a href="#crests" data-go="crests"><span class="tn">부록</span><span class="tt">오계 문장</span></a></li>'
 if MAPS:
     toc_items += '<li><a href="#maps" data-go="maps"><span class="tn">부록</span><span class="tt">지도</span></a></li>'
+if GISCUS:
+    toc_items += '<li><a href="#talk" data-go="talk"><span class="tn">댓글</span><span class="tt">읽은 이야기 남기기</span></a></li>'
 
 parts = []
 for idx, c in enumerate(chapters):
@@ -55,7 +59,7 @@ for idx, c in enumerate(chapters):
         end = (f'<a class="next" href="#ch{nxt["n"]}"><span>다음 장</span>'
                f'<b>{nxt["n"]}장 · {esc(nxt["title"])}</b></a>')
     else:
-        end = '<p class="fin">1부 끝</p>'
+        end = '<p class="fin">1부 끝</p>' + ('<a class="talkgo" href="#talk">댓글 남기기</a>' if GISCUS else '')
     parts.append(
         f'<section class="ch" id="ch{n}" data-ch="{n}" data-title="{esc(c["title"])}">'
         f'<header><p class="chn">{n}장</p><h2>{esc(c["title"])}</h2></header>'
@@ -91,7 +95,17 @@ if MAPS:
         f'<figure><a href="{m["src"]}" target="_blank" rel="noopener"><img src="{m["src"]}" width="{m["w"]}" height="{m["h"]}" loading="lazy" alt="{esc(cap)} 지도"></a>'
         f'<figcaption>{esc(cap)} · 누르면 크게 볼 수 있어요</figcaption></figure>' for m, cap in MAPS)
     parts.append(f'<section class="appx maps" id="maps"><header><p class="chn">부록</p><h2>지도</h2></header>{figs}</section>')
+if GISCUS:
+    parts.append('<section class="appx talk" id="talk"><header><p class="chn">댓글</p><h2>읽은 이야기 남기기</h2></header>'
+                 '<p class="talknote">한 줄이라도 좋습니다. 좋았던 장면, 헷갈린 곳, 다음이 궁금한 것. 댓글을 쓰려면 GitHub 계정으로 들어가야 합니다.</p>'
+                 '<div class="giscus"></div></section>')
 chapter_html = '\n'.join(parts)
+
+GZ_SCRIPT = ''
+if GISCUS:
+    _gzjs = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'giscus_loader.js'), encoding='utf-8').read()
+    GZ_SCRIPT = '<script>' + _gzjs.replace('__CFG__', json.dumps(GISCUS, ensure_ascii=False)) + '</script>'
+
 EMBLEM = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'emblem_inner.svg'), encoding='utf-8').read().replace('#221d18', 'currentColor')
 BOOK_RATIO = f"{COVER['w'] / COVER['h']:.4f}" if COVER else '0.66'
 OG = 'og.jpg' if os.path.exists(os.path.join(out, 'og.jpg')) else 'og.png'
@@ -262,6 +276,9 @@ a {{ color:inherit; }}
 .next span {{ font-family:var(--ui); font-size:13px; color:var(--soft); }}
 .next b {{ font-family:var(--display); font-weight:800; font-size:calc(var(--fs) * 1.1); }}
 .lang {{ font:600 13px var(--ui); color:var(--soft); margin-top:10px; }}
+.talkgo {{ display:block; width:max-content; margin:-1.5em auto 3em; font-family:var(--ui, sans-serif); font-size:.95em; color:inherit; opacity:.75; text-underline-offset:4px; }}
+.talknote {{ opacity:.8; font-size:.95em; }}
+.talk .giscus {{ margin-top:1.2em; min-height:12em; }}
 .fin {{ text-align:center; font-family:var(--display); font-weight:800; font-size:calc(var(--fs) * 1.3); margin:2em 0 3em; }}
 
 /* sheets: table of contents, settings */
@@ -468,7 +485,7 @@ a {{ color:inherit; }}
     lastY = y;
     var h = document.documentElement.scrollHeight - window.innerHeight; prog.style.width = (h>0 ? (y/h*100) : 0) + '%';
     var id = currentPara(), ch = chOf(id);
-    var APPX = {{maps:'부록 · 지도', cast:'부록 · 인물 소개', crests:'부록 · 오계 문장'}};
+    var APPX = {{maps:'부록 · 지도', cast:'부록 · 인물 소개', crests:'부록 · 오계 문장', talk:'댓글'}};
     where.textContent = APPX[id] ? APPX[id] : ch ? (ch + '장 · ' + TITLES[ch]) : '{TITLE}';
     if (!restoring && ch && id !== lastSaved) {{ lastSaved = id; LS.set('hrhs-pos', id); if (ch > maxRead) {{ maxRead = ch; LS.set('hrhs-max', ch); }} paintToc(ch); }}
     ticking=false;
@@ -518,6 +535,7 @@ a {{ color:inherit; }}
   if ('serviceWorker' in navigator) {{ navigator.serviceWorker.register('sw.js').catch(function(){{}}); }}
 }})();
 </script>
+{GZ_SCRIPT}
 </body>
 </html>
 '''
