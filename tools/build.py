@@ -334,7 +334,7 @@ a {{ color:inherit; }}
       <a class="pill solid" id="resumeBtn" href="#ch1">처음부터 읽기</a>
       <button class="pill" id="tocBtn2" type="button">목차</button>
     </div>
-    <p class="meta">{AUTHOR} 지음 · 34장 · 약 {round(total/10000)}만 자</p>
+    <p class="meta">{AUTHOR} 지음 · {len(chapters)}장 · 약 {round(total/10000)}만 자</p>
     <p class="lang"><a href="en/">Read in English</a></p>
   </section>
 {chapter_html}
