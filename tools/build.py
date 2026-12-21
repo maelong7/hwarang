@@ -22,7 +22,11 @@ FIN = PART.get('fin', '1부 끝')
 EN = PART.get('en', True)               # an English edition sits in en/
 LINKS = PART.get('links', [['2/', '2부 「길을 잃은 화살」']])   # other books, shown on the cover and in settings
 AFTER = PART.get('after', ['2/', '2부 「길을 잃은 화살」 이어 읽기'])  # link under the last chapter
-SW_SKIP = PART.get('sw_skip', ['/en/', '/2/'])   # paths that have their own service worker
+SW_SKIP = PART.get('sw_skip', ['/en/', '/2/'])
+BOOKS = PART.get('books', [['./', '1부', '과녁 뒤의 아이', True], ['2/', '2부', '길을 잃은 화살', False]])   # [href, part, subtitle, this book]
+BOOKS_HTML = '<nav class="books" aria-label="책 고르기">' + ''.join(
+    (f'<span class="bk on" aria-current="page"><b>{html.escape(n)}</b>{html.escape(t)}</span>' if me else f'<a class="bk" href="{h}"><b>{html.escape(n)}</b>{html.escape(t)}</a>')
+    for h, n, t, me in BOOKS) + '</nav>'   # paths that have their own service worker
 esc = html.escape
 
 # optional pictures, copied into <out>/img/ before building
@@ -302,6 +306,11 @@ a {{ color:inherit; }}
 .sheet h3 {{ font:700 16px var(--ui); margin:10px 0 12px; }}
 .grip {{ width:40px; height:4px; border-radius:2px; background:var(--rule); margin:4px auto 6px; }}
 .toc {{ list-style:none; margin:0; padding:0; }}
+.books {{ display:flex; gap:8px; margin:0 0 14px; }}
+.books .bk {{ flex:1; display:flex; flex-direction:column; gap:2px; padding:10px 12px; border:1.5px solid var(--rule); border-radius:12px; text-decoration:none; font:13px/1.35 var(--ui); color:var(--soft); }}
+.books .bk b {{ font:700 16px var(--ui); color:var(--ink); }}
+.books .bk.on {{ border-color:var(--ink); background:var(--sheet); }}
+.cover .books {{ width:100%; max-width:26em; margin:30px auto 0; text-align:left; }}
 .toc a {{ display:flex; gap:14px; align-items:baseline; padding:11px 4px; text-decoration:none; border-bottom:1px solid var(--rule); }}
 .toc .tn {{ font:600 13px var(--ui); color:var(--soft); width:2.2em; flex:none; text-align:right; }}
 .toc .tt {{ font-size:16px; }}
@@ -348,15 +357,15 @@ a {{ color:inherit; }}
       <button class="pill" id="tocBtn2" type="button">목차</button>
     </div>
     <p class="meta">{AUTHOR} 지음 · {len(chapters)}장 · 약 {round(total/10000)}만 자</p>
-    {''.join(f'<p class="lang"><a href="{h}">{esc(t)}</a></p>' for h, t in LINKS)}{'<p class="lang"><a href="en/">Read in English</a></p>' if EN else ''}
+    {BOOKS_HTML}{'<p class="lang"><a href="en/">Read in English</a></p>' if EN else ''}
   </section>
 {chapter_html}
 </main>
 
-<div class="pager" id="pager"><div class="phead" id="phead"></div><button class="pmenu" id="pmenu" type="button" aria-label="메뉴 열기">☰</button><div class="pv" id="pv"><div class="pstage" id="pstage"><div class="pcol" id="pcol"></div></div><div class="pspine" id="pspine"></div></div><div class="pfoot" id="pfoot"></div></div>
+<div class="pager" id="pager"><div class="phead" id="phead"></div><button class="pmenu" id="pmenu" type="button" aria-label="목차와 책 고르기">☰</button><div class="pv" id="pv"><div class="pstage" id="pstage"><div class="pcol" id="pcol"></div></div><div class="pspine" id="pspine"></div></div><div class="pfoot" id="pfoot"></div></div>
 
 <div class="scrim" id="scrim"></div>
-<div class="sheet" id="tocSheet" role="dialog" aria-label="목차"><div class="grip"></div><h3>목차</h3><ol class="toc" id="toc">{toc_items}</ol></div>
+<div class="sheet" id="tocSheet" role="dialog" aria-label="목차"><div class="grip"></div><h3>목차</h3>{BOOKS_HTML}<ol class="toc" id="toc">{toc_items}</ol></div>
 <div class="sheet" id="setSheet" role="dialog" aria-label="설정"><div class="grip"></div><h3>읽기 설정</h3>
   <div class="row"><span>글자 크기</span><div class="seg"><button id="fsDown" aria-label="작게">가−</button><button id="fsUp" aria-label="크게">가+</button></div></div>
   <div class="row"><span>화면</span><div class="seg" id="themeSeg"><button data-t="">자동</button><button data-t="light">낮</button><button data-t="dark">밤</button></div></div>

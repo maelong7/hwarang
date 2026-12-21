@@ -229,7 +229,7 @@
     }
     pager.addEventListener('pointerup', end);
     pager.addEventListener('pointercancel', end);
-    $('pmenu').addEventListener('click', function(e){ e.stopPropagation(); bar.classList.toggle('hide'); });
+    $('pmenu').addEventListener('click', function(e){ e.stopPropagation(); bar.classList.remove('hide'); $('openToc').click(); });
     pager.addEventListener('click', function(e){
       var a = e.target.closest('a'); if (!a) return;
       var h = a.getAttribute('href') || '';
