@@ -363,7 +363,7 @@ a {{ color:inherit; }}
 {chapter_html}
 </main>
 
-<div class="pager" id="pager"><div class="phead" id="phead"></div><button class="pmenu" id="pmenu" type="button" aria-label="목차와 책 고르기">☰</button><div class="pv" id="pv"><div class="pstage" id="pstage"><div class="pcol" id="pcol"></div></div><div class="pspine" id="pspine"></div></div><div class="pfoot" id="pfoot"></div></div>
+<div class="pager" id="pager"><div class="phead" id="phead"></div><div class="pv" id="pv"><div class="pstage" id="pstage"><div class="pcol" id="pcol"></div></div><div class="pspine" id="pspine"></div></div><div class="pfoot" id="pfoot"></div><div class="pbot" id="pbot"><div class="pbm"><div class="pbt" id="pbTitle"></div><input type="range" id="pbRange" min="1" max="1" value="1" aria-label="쪽 옮기기"><div class="pbr"><button class="btn" id="pbPrev" type="button">‹ 앞 장</button><span class="pbn" id="pbNum"></span><button class="btn" id="pbNext" type="button">다음 장 ›</button></div></div></div></div>
 
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="tocSheet" role="dialog" aria-label="목차"><div class="grip"></div><h3>목차</h3>{BOOKS_HTML}<ol class="toc" id="toc">{toc_items}</ol></div>

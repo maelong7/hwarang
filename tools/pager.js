@@ -1,6 +1,6 @@
   /* --- page-turn reading (쪽 넘김) --- */
   P = (function(){
-    var pager=$('pager'), pv=$('pv'), stage=$('pstage'), pcol=$('pcol'), phead=$('phead'), pfoot=$('pfoot'), pspine=$('pspine');
+    var pager=$('pager'), pv=$('pv'), stage=$('pstage'), pcol=$('pcol'), phead=$('phead'), pfoot=$('pfoot'), pspine=$('pspine'), pbot=$('pbot'), pbRange=$('pbRange'), pbNum=$('pbNum'), pbTitle=$('pbTitle');
     var root=document.documentElement;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var mode = LS.get('hrhs-mode') === 'page' ? 'page' : 'scroll';
@@ -52,7 +52,8 @@
     }
     function paint(){
       if (cur < 0) return;
-      var t = titleOf(cur); phead.textContent = t; where.textContent = t;
+      var t = titleOf(cur); phead.textContent = t; where.textContent = t; pbTitle.textContent = t;
+      pbRange.max = pages; pbRange.value = page + 1; pbNum.textContent = (page+1) + ' / ' + pages + '쪽';
       pfoot.textContent = (page+1) + ' / ' + pages;
       prog.style.width = ((page+1)/pages*100) + '%';
       var id = anchor(), ch = chOf(id);
@@ -65,14 +66,15 @@
       if (pg === 'last') pg = pages - 1;
       show(pg || 0);
     }
-    function openUI(){ if (!open) { open = true; root.classList.add('pgopen'); pager.classList.add('on'); bar.classList.add('hide'); guard(); } }
+    function chrome(on){ bar.classList.toggle('hide', !on); pbot.classList.toggle('on', on); }
+    function openUI(){ if (!open) { open = true; root.classList.add('pgopen'); pager.classList.add('on'); chrome(false); guard(); } }
     function openSection(id, pg){ var i = secIdx(id); if (i < 0) return false; openUI(); load(i, pg); return true; }
     function openAt(id){
       var el = document.getElementById(id); if (!el) return false;
       var s = el.closest('main > section'); var i = s ? secIdx(s.id) : -1; if (i < 0) return false;
       openUI(); load(i, 0, id === s.id ? null : id); return true;
     }
-    function close(){ if (open && history.state && history.state.pg) { popSkip = true; try { history.back(); } catch (_) { popSkip = false; } } open = false; cur = -1; root.classList.remove('pgopen'); pager.classList.remove('on'); bar.classList.remove('hide'); }
+    function close(){ if (open && history.state && history.state.pg) { popSkip = true; try { history.back(); } catch (_) { popSkip = false; } } open = false; cur = -1; root.classList.remove('pgopen'); pager.classList.remove('on'); pbot.classList.remove('on'); bar.classList.remove('hide'); }
     function relayout(){
       if (!open || cur < 0 || busy) return;
       var id = anchor(), ratio = page / pages;
@@ -97,7 +99,7 @@
     function begin(dir, y){
       var t = target(dir); if (!t) return null;
       if (t.cover) { close(); window.scrollTo(0, 0); return null; }
-      bar.classList.add('hide');
+      chrome(false);
       if (anim === 'none') { commitTo(t); return null; }
       var A = dir > 0 ? {i:cur, pg:page} : t, B = dir > 0 ? t : {i:cur, pg:page};
       var T = {dir:dir, A:A, B:B, a:anim, p: dir > 0 ? 0 : 1, x0: G.cols === 2 ? G.spine : 0};
@@ -223,13 +225,16 @@
         animate(T, (T.dir > 0) === ok ? 1 : 0, function(){ finish(T); busy = false; });
       } else if (e.type === 'pointerup' && (!moved || (Math.abs(dx) < 16 && Math.abs(dy) < 16)) && dt < 700) {
         var x = e.clientX, W = window.innerWidth;
-        if (x < W * .3) go(-1); else if (x > W * .7) go(1); else bar.classList.toggle('hide');
+        if (x < W * .3) go(-1); else if (x > W * .7) go(1); else chrome(!pbot.classList.contains('on'));
       }
       sx = null;
     }
     pager.addEventListener('pointerup', end);
     pager.addEventListener('pointercancel', end);
-    $('pmenu').addEventListener('click', function(e){ e.stopPropagation(); bar.classList.remove('hide'); $('openToc').click(); });
+    pbRange.addEventListener('input', function(){ if (!busy) show(+pbRange.value - 1); });
+    $('pbPrev').addEventListener('click', function(){ if (!busy && cur > 0) load(cur - 1, 0); });
+    $('pbNext').addEventListener('click', function(){ if (!busy && cur < secs.length - 1) load(cur + 1, 0); });
+    pbot.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
     pager.addEventListener('click', function(e){
       var a = e.target.closest('a'); if (!a) return;
       var h = a.getAttribute('href') || '';

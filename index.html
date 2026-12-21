@@ -206,9 +206,9 @@ a { color:inherit; }
 .pager { position:fixed; inset:0; z-index:15; background:var(--paper); display:none; overflow:hidden; touch-action:pinch-zoom; -webkit-user-select:none; user-select:none; }
 .pager.on { display:block; }
 html.pgopen, html.pgopen body { overflow:hidden; }
-.phead { position:absolute; left:0; right:0; top:calc(env(safe-area-inset-top) + 12px); padding:0 64px; text-align:center; font:13px var(--ui); color:var(--soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.pfoot { position:absolute; left:0; right:0; bottom:calc(env(safe-area-inset-bottom) + 10px); text-align:center; font:12px var(--ui); color:var(--soft); letter-spacing:.04em; }
-.pv { position:absolute; left:0; right:0; top:calc(env(safe-area-inset-top) + 44px); bottom:calc(env(safe-area-inset-bottom) + 36px); overflow:hidden; }
+.phead { display:none; position:absolute; left:0; right:0; top:calc(env(safe-area-inset-top) + 12px); padding:0 64px; text-align:center; font:13px var(--ui); color:var(--soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pfoot { position:absolute; left:0; right:0; bottom:calc(env(safe-area-inset-bottom) + 8px); text-align:center; font:11px var(--ui); color:var(--soft); opacity:.7; letter-spacing:.04em; }
+.pv { position:absolute; left:0; right:0; top:calc(env(safe-area-inset-top) + 22px); bottom:calc(env(safe-area-inset-bottom) + 30px); overflow:hidden; }
 .pstage { position:absolute; inset:0; }
 .pcol { position:absolute; top:0; margin:0; padding:0 !important; border:0 !important; column-fill:auto; }
 .pcol p { orphans:2; widows:2; }
@@ -225,11 +225,16 @@ html.pgopen, html.pgopen body { overflow:hidden; }
 .pgloss { background:linear-gradient(90deg, rgba(0,0,0,.22), rgba(0,0,0,.05) 7%, rgba(255,255,255,.14) 20%, rgba(255,255,255,0) 50%, rgba(0,0,0,.06)); }
 .pspine { position:absolute; top:0; bottom:0; width:56px; margin-left:-28px; pointer-events:none; display:none;
   background:linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,.06) 46%, rgba(0,0,0,.12) 50%, rgba(0,0,0,.06) 54%, rgba(0,0,0,0)); }
-.pmenu { position:absolute; z-index:2; top:calc(env(safe-area-inset-top) + 2px); right:6px; width:44px; height:40px; border:0; border-radius:8px;
-  background:transparent; color:var(--soft); font:20px/40px var(--ui); cursor:pointer; }
-.pmenu:active { background:var(--rule); }
 html.pgopen, html.pgopen body { overscroll-behavior:none; }
 #animRow.off { display:none; }
+.pbot { position:fixed; z-index:20; left:0; right:0; bottom:0; padding:10px 16px calc(env(safe-area-inset-bottom) + 12px); background:var(--bar);
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-top:1px solid var(--rule); transform:translateY(110%); transition:transform .25s; font-family:var(--ui); }
+.pbot.on { transform:none; }
+.pbot .pbt { text-align:center; font-size:13px; color:var(--soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:4px; }
+.pbot input { width:100%; accent-color:var(--accent); margin:6px 0; }
+.pbot .pbr { display:flex; align-items:center; justify-content:space-between; gap:8px; max-width:640px; margin:0 auto; }
+.pbot .pbm { max-width:640px; margin:0 auto; }
+.pbot .pbn { font-size:13px; color:var(--ink); }
 
 </style>
 </head>
@@ -288,7 +293,7 @@ html.pgopen, html.pgopen body { overscroll-behavior:none; }
 <section class="appx maps" id="maps"><header><p class="chn">부록</p><h2>지도</h2></header><figure><a href="img/map-route.jpg" target="_blank" rel="noopener"><img src="img/map-route.jpg" width="1360" height="2048" loading="lazy" alt="1부에서 걸은 길 지도"></a><figcaption>1부에서 걸은 길 · 누르면 크게 볼 수 있어요</figcaption></figure><figure><a href="img/map-city.jpg" target="_blank" rel="noopener"><img src="img/map-city.jpg" width="1360" height="2048" loading="lazy" alt="서라벌 지도"></a><figcaption>서라벌 · 누르면 크게 볼 수 있어요</figcaption></figure></section>
 </main>
 
-<div class="pager" id="pager"><div class="phead" id="phead"></div><button class="pmenu" id="pmenu" type="button" aria-label="목차와 책 고르기">☰</button><div class="pv" id="pv"><div class="pstage" id="pstage"><div class="pcol" id="pcol"></div></div><div class="pspine" id="pspine"></div></div><div class="pfoot" id="pfoot"></div></div>
+<div class="pager" id="pager"><div class="phead" id="phead"></div><div class="pv" id="pv"><div class="pstage" id="pstage"><div class="pcol" id="pcol"></div></div><div class="pspine" id="pspine"></div></div><div class="pfoot" id="pfoot"></div><div class="pbot" id="pbot"><div class="pbm"><div class="pbt" id="pbTitle"></div><input type="range" id="pbRange" min="1" max="1" value="1" aria-label="쪽 옮기기"><div class="pbr"><button class="btn" id="pbPrev" type="button">‹ 앞 장</button><span class="pbn" id="pbNum"></span><button class="btn" id="pbNext" type="button">다음 장 ›</button></div></div></div></div>
 
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="tocSheet" role="dialog" aria-label="목차"><div class="grip"></div><h3>목차</h3><nav class="books" aria-label="책 고르기"><span class="bk on" aria-current="page"><b>1부</b>과녁 뒤의 아이</span><a class="bk" href="2/"><b>2부</b>길을 잃은 화살</a></nav><ol class="toc" id="toc"><li><a href="#ch1" data-ch="1"><span class="tn">1</span><span class="tt">아버지가 나를 쐈다</span></a></li><li><a href="#ch2" data-ch="2"><span class="tn">2</span><span class="tt">주운 화살</span></a></li><li><a href="#ch3" data-ch="3"><span class="tn">3</span><span class="tt">매 서른</span></a></li><li><a href="#ch4" data-ch="4"><span class="tn">4</span><span class="tt">끊는 활</span></a></li><li><a href="#ch5" data-ch="5"><span class="tn">5</span><span class="tt">빗나간 화살</span></a></li><li><a href="#ch6" data-ch="6"><span class="tn">6</span><span class="tt">우물</span></a></li><li><a href="#ch7" data-ch="7"><span class="tn">7</span><span class="tt">우물 속</span></a></li><li><a href="#ch8" data-ch="8"><span class="tn">8</span><span class="tt">산막</span></a></li><li><a href="#ch9" data-ch="9"><span class="tn">9</span><span class="tt">넘기기</span></a></li><li><a href="#ch10" data-ch="10"><span class="tn">10</span><span class="tt">안 훔쳤다</span></a></li><li><a href="#ch11" data-ch="11"><span class="tn">11</span><span class="tt">넘은 사람</span></a></li><li><a href="#ch12" data-ch="12"><span class="tn">12</span><span class="tt">쥐는 법</span></a></li><li><a href="#ch13" data-ch="13"><span class="tn">13</span><span class="tt">돌아온 사람들</span></a></li><li><a href="#ch14" data-ch="14"><span class="tn">14</span><span class="tt">메기는 소리 받는 소리</span></a></li><li><a href="#ch15" data-ch="15"><span class="tn">15</span><span class="tt">앞니</span></a></li><li><a href="#ch16" data-ch="16"><span class="tn">16</span><span class="tt">걔는 지가 와</span></a></li><li><a href="#ch17" data-ch="17"><span class="tn">17</span><span class="tt">맨 끝 줄</span></a></li><li><a href="#ch18" data-ch="18"><span class="tn">18</span><span class="tt">맨발의 손님</span></a></li><li><a href="#ch19" data-ch="19"><span class="tn">19</span><span class="tt">익는 것</span></a></li><li><a href="#ch20" data-ch="20"><span class="tn">20</span><span class="tt">다섯 줄</span></a></li><li><a href="#ch21" data-ch="21"><span class="tn">21</span><span class="tt">일곱 그릇</span></a></li><li><a href="#ch22" data-ch="22"><span class="tn">22</span><span class="tt">겨루기</span></a></li><li><a href="#ch23" data-ch="23"><span class="tn">23</span><span class="tt">틀</span></a></li><li><a href="#ch24" data-ch="24"><span class="tn">24</span><span class="tt">손가락</span></a></li><li><a href="#ch25" data-ch="25"><span class="tn">25</span><span class="tt">택</span></a></li><li><a href="#ch26" data-ch="26"><span class="tn">26</span><span class="tt">하나</span></a></li><li><a href="#ch27" data-ch="27"><span class="tn">27</span><span class="tt">그 손</span></a></li><li><a href="#ch28" data-ch="28"><span class="tn">28</span><span class="tt">곧게 갔구나</span></a></li><li><a href="#ch29" data-ch="29"><span class="tn">29</span><span class="tt">종의 장례</span></a></li><li><a href="#ch30" data-ch="30"><span class="tn">30</span><span class="tt">이름</span></a></li><li><a href="#ch31" data-ch="31"><span class="tn">31</span><span class="tt">서쪽</span></a></li><li><a href="#cast" data-go="cast"><span class="tn">부록</span><span class="tt">인물 소개</span></a></li><li><a href="#crests" data-go="crests"><span class="tn">부록</span><span class="tt">오계 문장</span></a></li><li><a href="#maps" data-go="maps"><span class="tn">부록</span><span class="tt">지도</span></a></li></ol></div>
@@ -494,7 +499,7 @@ html.pgopen, html.pgopen body { overscroll-behavior:none; }
 
   /* --- page-turn reading (쪽 넘김) --- */
   P = (function(){
-    var pager=$('pager'), pv=$('pv'), stage=$('pstage'), pcol=$('pcol'), phead=$('phead'), pfoot=$('pfoot'), pspine=$('pspine');
+    var pager=$('pager'), pv=$('pv'), stage=$('pstage'), pcol=$('pcol'), phead=$('phead'), pfoot=$('pfoot'), pspine=$('pspine'), pbot=$('pbot'), pbRange=$('pbRange'), pbNum=$('pbNum'), pbTitle=$('pbTitle');
     var root=document.documentElement;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var mode = LS.get('hrhs-mode') === 'page' ? 'page' : 'scroll';
@@ -546,7 +551,8 @@ html.pgopen, html.pgopen body { overscroll-behavior:none; }
     }
     function paint(){
       if (cur < 0) return;
-      var t = titleOf(cur); phead.textContent = t; where.textContent = t;
+      var t = titleOf(cur); phead.textContent = t; where.textContent = t; pbTitle.textContent = t;
+      pbRange.max = pages; pbRange.value = page + 1; pbNum.textContent = (page+1) + ' / ' + pages + '쪽';
       pfoot.textContent = (page+1) + ' / ' + pages;
       prog.style.width = ((page+1)/pages*100) + '%';
       var id = anchor(), ch = chOf(id);
@@ -559,14 +565,15 @@ html.pgopen, html.pgopen body { overscroll-behavior:none; }
       if (pg === 'last') pg = pages - 1;
       show(pg || 0);
     }
-    function openUI(){ if (!open) { open = true; root.classList.add('pgopen'); pager.classList.add('on'); bar.classList.add('hide'); guard(); } }
+    function chrome(on){ bar.classList.toggle('hide', !on); pbot.classList.toggle('on', on); }
+    function openUI(){ if (!open) { open = true; root.classList.add('pgopen'); pager.classList.add('on'); chrome(false); guard(); } }
     function openSection(id, pg){ var i = secIdx(id); if (i < 0) return false; openUI(); load(i, pg); return true; }
     function openAt(id){
       var el = document.getElementById(id); if (!el) return false;
       var s = el.closest('main > section'); var i = s ? secIdx(s.id) : -1; if (i < 0) return false;
       openUI(); load(i, 0, id === s.id ? null : id); return true;
     }
-    function close(){ if (open && history.state && history.state.pg) { popSkip = true; try { history.back(); } catch (_) { popSkip = false; } } open = false; cur = -1; root.classList.remove('pgopen'); pager.classList.remove('on'); bar.classList.remove('hide'); }
+    function close(){ if (open && history.state && history.state.pg) { popSkip = true; try { history.back(); } catch (_) { popSkip = false; } } open = false; cur = -1; root.classList.remove('pgopen'); pager.classList.remove('on'); pbot.classList.remove('on'); bar.classList.remove('hide'); }
     function relayout(){
       if (!open || cur < 0 || busy) return;
       var id = anchor(), ratio = page / pages;
@@ -591,7 +598,7 @@ html.pgopen, html.pgopen body { overscroll-behavior:none; }
     function begin(dir, y){
       var t = target(dir); if (!t) return null;
       if (t.cover) { close(); window.scrollTo(0, 0); return null; }
-      bar.classList.add('hide');
+      chrome(false);
       if (anim === 'none') { commitTo(t); return null; }
       var A = dir > 0 ? {i:cur, pg:page} : t, B = dir > 0 ? t : {i:cur, pg:page};
       var T = {dir:dir, A:A, B:B, a:anim, p: dir > 0 ? 0 : 1, x0: G.cols === 2 ? G.spine : 0};
@@ -717,13 +724,16 @@ html.pgopen, html.pgopen body { overscroll-behavior:none; }
         animate(T, (T.dir > 0) === ok ? 1 : 0, function(){ finish(T); busy = false; });
       } else if (e.type === 'pointerup' && (!moved || (Math.abs(dx) < 16 && Math.abs(dy) < 16)) && dt < 700) {
         var x = e.clientX, W = window.innerWidth;
-        if (x < W * .3) go(-1); else if (x > W * .7) go(1); else bar.classList.toggle('hide');
+        if (x < W * .3) go(-1); else if (x > W * .7) go(1); else chrome(!pbot.classList.contains('on'));
       }
       sx = null;
     }
     pager.addEventListener('pointerup', end);
     pager.addEventListener('pointercancel', end);
-    $('pmenu').addEventListener('click', function(e){ e.stopPropagation(); bar.classList.remove('hide'); $('openToc').click(); });
+    pbRange.addEventListener('input', function(){ if (!busy) show(+pbRange.value - 1); });
+    $('pbPrev').addEventListener('click', function(){ if (!busy && cur > 0) load(cur - 1, 0); });
+    $('pbNext').addEventListener('click', function(){ if (!busy && cur < secs.length - 1) load(cur + 1, 0); });
+    pbot.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
     pager.addEventListener('click', function(e){
       var a = e.target.closest('a'); if (!a) return;
       var h = a.getAttribute('href') || '';
