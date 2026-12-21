@@ -106,6 +106,8 @@ if GISCUS:
     _gzjs = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'giscus_loader.js'), encoding='utf-8').read()
     GZ_SCRIPT = '<script>' + _gzjs.replace('__CFG__', json.dumps(GISCUS, ensure_ascii=False)) + '</script>'
 
+PAGER_CSS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pager.css'), encoding='utf-8').read()
+PAGER_JS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pager.js'), encoding='utf-8').read()
 EMBLEM = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'emblem_inner.svg'), encoding='utf-8').read().replace('#221d18', 'currentColor')
 BOOK_RATIO = f"{COVER['w'] / COVER['h']:.4f}" if COVER else '0.66'
 OG = 'og.jpg' if os.path.exists(os.path.join(out, 'og.jpg')) else 'og.png'
@@ -316,6 +318,7 @@ a {{ color:inherit; }}
 .guide .ico {{ display:inline-block; vertical-align:-4px; width:20px; height:20px; }}
 .guide .acts {{ display:flex; gap:8px; justify-content:flex-end; }}
 @media (prefers-reduced-motion: reduce) {{ .bar, .sheet, .toast, .scrim {{ transition:none; }} }}
+{PAGER_CSS}
 </style>
 </head>
 <body>
@@ -340,11 +343,15 @@ a {{ color:inherit; }}
 {chapter_html}
 </main>
 
+<div class="pager" id="pager"><div class="phead" id="phead"></div><div class="pv" id="pv"><div class="pstage" id="pstage"><div class="pcol" id="pcol"></div></div></div><div class="pfoot" id="pfoot"></div></div>
+
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="tocSheet" role="dialog" aria-label="목차"><div class="grip"></div><h3>목차</h3><ol class="toc" id="toc">{toc_items}</ol></div>
 <div class="sheet" id="setSheet" role="dialog" aria-label="설정"><div class="grip"></div><h3>읽기 설정</h3>
   <div class="row"><span>글자 크기</span><div class="seg"><button id="fsDown" aria-label="작게">가−</button><button id="fsUp" aria-label="크게">가+</button></div></div>
   <div class="row"><span>화면</span><div class="seg" id="themeSeg"><button data-t="">자동</button><button data-t="light">낮</button><button data-t="dark">밤</button></div></div>
+  <div class="row"><span>읽는 방식</span><div class="seg" id="modeSeg"><button data-m="scroll">스크롤</button><button data-m="page">쪽 넘김</button></div></div>
+  <div class="row" id="animRow"><span>넘김 효과</span><div class="seg" id="animSeg"><button data-a="book">책장</button><button data-a="slide">밀기</button><button data-a="none">없음</button></div></div>
   <div class="row"><span>홈 화면에 추가</span><button class="btn" id="installRow">방법 보기</button></div>
   <div class="row"><span>언어</span><a class="btn" href="en/" style="text-decoration:none;line-height:40px">English</a></div>
 </div>
@@ -356,6 +363,7 @@ a {{ color:inherit; }}
 <script>
 (function(){{
   var TITLES = {titles_js};
+  var P = null;
   var LS = {{
     get: function(k){{ try {{ return localStorage.getItem(k); }} catch(e) {{ return null; }} }},
     set: function(k,v){{ try {{ localStorage.setItem(k,v); }} catch(e) {{}} }}
@@ -438,13 +446,14 @@ a {{ color:inherit; }}
   $('tocBtn2').onclick = function(){{ openSheet('tocSheet'); }};
   $('openSet').onclick = function(){{ openSheet('setSheet'); }};
   $('toc').addEventListener('click', function(e){{ var a=e.target.closest('a'); if (!a) return; e.preventDefault(); closeSheets();
-    if (a.dataset.go) {{ var t=$(a.dataset.go); if (t) {{ window.scrollTo({{top: t.getBoundingClientRect().top + window.scrollY - barH() + 40}}); lastY = window.scrollY; }} }}
+    if (a.dataset.go && P && P.mode()==='page') P.openSection(a.dataset.go, 0);
+    else if (a.dataset.go) {{ var t=$(a.dataset.go); if (t) {{ window.scrollTo({{top: t.getBoundingClientRect().top + window.scrollY - barH() + 40}}); lastY = window.scrollY; }} }}
     else goChapter(+a.dataset.ch); }});
 
   /* --- settings --- */
   var sizes=[15,16,17,18,19,20,22,24];
   function curFs(){{ return parseInt(getComputedStyle(document.documentElement).getPropertyValue('--fs')) || 18; }}
-  function setFs(v){{ var anchor = currentPara(); document.documentElement.style.setProperty('--fs', v+'px'); LS.set('hrhs-font', v); if (anchor) jumpTo(anchor, false); }}
+  function setFs(v){{ var anchor = currentPara(); document.documentElement.style.setProperty('--fs', v+'px'); LS.set('hrhs-font', v); if (P && P.isOpen()) P.relayout(); else if (anchor) jumpTo(anchor, false); }}
   $('fsUp').onclick = function(){{ var c=curFs(); var n=sizes.find(function(s){{ return s>c; }}); if (n) setFs(n); }};
   $('fsDown').onclick = function(){{ var c=curFs(); var n=sizes.slice().reverse().find(function(s){{ return s<c; }}); if (n) setFs(n); }};
   function paintTheme(){{ var t=document.documentElement.dataset.theme||''; document.querySelectorAll('#themeSeg button').forEach(function(b){{ b.setAttribute('aria-pressed', b.dataset.t===t ? 'true':'false'); }}); }}
@@ -454,6 +463,7 @@ a {{ color:inherit; }}
   /* --- reading position --- */
   function barH(){{ return bar.getBoundingClientRect().height; }}
   function currentPara(){{
+    if (P && P.isOpen()) return P.anchor();
     /* probe downward from just under the bar until we hit a paragraph; gaps between paragraphs return the section */
     var x = window.innerWidth/2, y0 = barH() + 20;
     /* elementsFromPoint looks through sheets and toasts that may be sliding over the text */
@@ -470,9 +480,9 @@ a {{ color:inherit; }}
   }}
   /* setFs keeps the reader on the same paragraph; the maps section is a fine anchor too */
   function chOf(id){{ var m=/^c(\\d+)-/.exec(id||''); return m ? +m[1] : 0; }}
-  function jumpTo(id, smooth){{ var el=document.getElementById(id); if (!el) return false;
+  function jumpTo(id, smooth){{ if (P && P.mode()==='page') return P.openAt(id); var el=document.getElementById(id); if (!el) return false;
     var top = el.getBoundingClientRect().top + window.scrollY - barH() - 16; window.scrollTo({{top: top, behavior: smooth ? 'smooth':'auto'}}); lastY = window.scrollY; return true; }}
-  function goChapter(n){{ var el=document.getElementById('ch'+n); if (!el) return; window.scrollTo({{top: el.getBoundingClientRect().top + window.scrollY - barH() + 40, behavior:'auto'}}); lastY = window.scrollY; bar.classList.remove('hide'); }}
+  function goChapter(n){{ if (P && P.mode()==='page') return P.openSection('ch'+n, 0); var el=document.getElementById('ch'+n); if (!el) return; window.scrollTo({{top: el.getBoundingClientRect().top + window.scrollY - barH() + 40, behavior:'auto'}}); lastY = window.scrollY; bar.classList.remove('hide'); }}
 
   var maxRead = +(LS.get('hrhs-max')||0);
   function paintToc(cur){{ document.querySelectorAll('.toc a').forEach(function(a){{ var n=+a.dataset.ch; a.classList.toggle('cur', n===cur); a.classList.toggle('read', n<maxRead); }}); }}
@@ -480,6 +490,7 @@ a {{ color:inherit; }}
   var lastY = window.scrollY, ticking=false, lastSaved='', restoring=true;
   try {{ history.scrollRestoration = 'manual'; }} catch(e) {{}}
   function onScroll(){{
+    if (P && P.isOpen()) {{ P.repaint(); ticking=false; return; }}
     var y = window.scrollY;
     if (y > lastY + 6 && y > 200) bar.classList.add('hide'); else if (y < lastY - 6) bar.classList.remove('hide');
     lastY = y;
@@ -520,17 +531,18 @@ a {{ color:inherit; }}
       $('resumeBtn').setAttribute('href', '#' + saved);
       $('resumeBtn').onclick = function(e){{ e.preventDefault(); jumpTo(saved, false); }};
       go = function(){{ jumpTo(saved, false); }};
-      toast(ch + '장 「' + TITLES[ch] + '」 읽던 자리에서 이어 읽어요.', '처음으로', function(){{ window.scrollTo(0,0); }});
+      toast(ch + '장 「' + TITLES[ch] + '」 읽던 자리에서 이어 읽어요.', '처음으로', function(){{ if (P && P.isOpen()) P.close(); window.scrollTo(0,0); }});
     }}
     go();
     paintToc(chOf(saved||''));
     var settle = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
     var done = false;
-    function finish(){{ if (done) return; done = true; go(); setTimeout(function(){{ go(); restoring = false; bar.classList.remove('hide'); onScroll(); }}, 80); }}
+    function finish(){{ if (done) return; done = true; go(); setTimeout(function(){{ go(); restoring = false; if (!(P && P.isOpen())) bar.classList.remove('hide'); onScroll(); }}, 80); }}
     settle.then(finish, finish);
     setTimeout(finish, 3000);
   }});
 
+{PAGER_JS}
   /* offline copy */
   if ('serviceWorker' in navigator) {{ navigator.serviceWorker.register('sw.js').catch(function(){{}}); }}
 }})();

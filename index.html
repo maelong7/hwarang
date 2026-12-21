@@ -197,6 +197,24 @@ a { color:inherit; }
 .guide .ico { display:inline-block; vertical-align:-4px; width:20px; height:20px; }
 .guide .acts { display:flex; gap:8px; justify-content:flex-end; }
 @media (prefers-reduced-motion: reduce) { .bar, .sheet, .toast, .scrim { transition:none; } }
+/* page-turn reading (쪽 넘김) */
+.pager { position:fixed; inset:0; z-index:15; background:var(--paper); display:none; overflow:hidden; touch-action:pinch-zoom; -webkit-user-select:none; user-select:none; }
+.pager.on { display:block; }
+html.pgopen, html.pgopen body { overflow:hidden; }
+.phead { position:absolute; left:0; right:0; top:calc(env(safe-area-inset-top) + 12px); padding:0 64px; text-align:center; font:13px var(--ui); color:var(--soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pfoot { position:absolute; left:0; right:0; bottom:calc(env(safe-area-inset-bottom) + 10px); text-align:center; font:12px var(--ui); color:var(--soft); letter-spacing:.04em; }
+.pv { position:absolute; left:0; right:0; top:calc(env(safe-area-inset-top) + 44px); bottom:calc(env(safe-area-inset-bottom) + 36px); overflow:hidden; perspective:2200px; }
+.pstage { position:absolute; inset:0; }
+.pcol { position:absolute; top:0; margin:0; padding:0 !important; border:0 !important; column-fill:auto; }
+.pcol p { orphans:2; widows:2; }
+.pcol .ch-h, .pcol header, .pcol figure, .pcol .next, .pcol .crest, .pcol .pc dl div { break-inside:avoid; }
+.pcol img { width:auto !important; max-width:100%; max-height:calc(var(--ph, 600px) - 3.5em); margin-left:auto; margin-right:auto; }
+.pcol .creststrip img, .pcol .crestgrid img { max-height:none; width:100% !important; }
+.psheet { position:absolute; inset:0; background:var(--paper); overflow:hidden; transform-origin:left center; -webkit-backface-visibility:hidden; backface-visibility:hidden; will-change:transform; }
+.psheet.book { box-shadow:4px 0 26px rgba(0,0,0,.22); }
+.pshade { position:absolute; inset:0; pointer-events:none; opacity:0; background:linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.10) 55%, rgba(0,0,0,.32) 100%); }
+#animRow.off { display:none; }
+
 </style>
 </head>
 <body>
@@ -254,11 +272,15 @@ a { color:inherit; }
 <section class="appx maps" id="maps"><header><p class="chn">부록</p><h2>지도</h2></header><figure><a href="img/map-route.jpg" target="_blank" rel="noopener"><img src="img/map-route.jpg" width="1360" height="2048" loading="lazy" alt="1부에서 걸은 길 지도"></a><figcaption>1부에서 걸은 길 · 누르면 크게 볼 수 있어요</figcaption></figure><figure><a href="img/map-city.jpg" target="_blank" rel="noopener"><img src="img/map-city.jpg" width="1360" height="2048" loading="lazy" alt="서라벌 지도"></a><figcaption>서라벌 · 누르면 크게 볼 수 있어요</figcaption></figure></section>
 </main>
 
+<div class="pager" id="pager"><div class="phead" id="phead"></div><div class="pv" id="pv"><div class="pstage" id="pstage"><div class="pcol" id="pcol"></div></div></div><div class="pfoot" id="pfoot"></div></div>
+
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="tocSheet" role="dialog" aria-label="목차"><div class="grip"></div><h3>목차</h3><ol class="toc" id="toc"><li><a href="#ch1" data-ch="1"><span class="tn">1</span><span class="tt">아버지가 나를 쐈다</span></a></li><li><a href="#ch2" data-ch="2"><span class="tn">2</span><span class="tt">주운 화살</span></a></li><li><a href="#ch3" data-ch="3"><span class="tn">3</span><span class="tt">매 서른</span></a></li><li><a href="#ch4" data-ch="4"><span class="tn">4</span><span class="tt">끊는 활</span></a></li><li><a href="#ch5" data-ch="5"><span class="tn">5</span><span class="tt">빗나간 화살</span></a></li><li><a href="#ch6" data-ch="6"><span class="tn">6</span><span class="tt">우물</span></a></li><li><a href="#ch7" data-ch="7"><span class="tn">7</span><span class="tt">우물 속</span></a></li><li><a href="#ch8" data-ch="8"><span class="tn">8</span><span class="tt">산막</span></a></li><li><a href="#ch9" data-ch="9"><span class="tn">9</span><span class="tt">넘기기</span></a></li><li><a href="#ch10" data-ch="10"><span class="tn">10</span><span class="tt">안 훔쳤다</span></a></li><li><a href="#ch11" data-ch="11"><span class="tn">11</span><span class="tt">넘은 사람</span></a></li><li><a href="#ch12" data-ch="12"><span class="tn">12</span><span class="tt">쥐는 법</span></a></li><li><a href="#ch13" data-ch="13"><span class="tn">13</span><span class="tt">돌아온 사람들</span></a></li><li><a href="#ch14" data-ch="14"><span class="tn">14</span><span class="tt">메기는 소리 받는 소리</span></a></li><li><a href="#ch15" data-ch="15"><span class="tn">15</span><span class="tt">앞니</span></a></li><li><a href="#ch16" data-ch="16"><span class="tn">16</span><span class="tt">걔는 지가 와</span></a></li><li><a href="#ch17" data-ch="17"><span class="tn">17</span><span class="tt">맨 끝 줄</span></a></li><li><a href="#ch18" data-ch="18"><span class="tn">18</span><span class="tt">맨발의 손님</span></a></li><li><a href="#ch19" data-ch="19"><span class="tn">19</span><span class="tt">익는 것</span></a></li><li><a href="#ch20" data-ch="20"><span class="tn">20</span><span class="tt">다섯 줄</span></a></li><li><a href="#ch21" data-ch="21"><span class="tn">21</span><span class="tt">일곱 그릇</span></a></li><li><a href="#ch22" data-ch="22"><span class="tn">22</span><span class="tt">겨루기</span></a></li><li><a href="#ch23" data-ch="23"><span class="tn">23</span><span class="tt">틀</span></a></li><li><a href="#ch24" data-ch="24"><span class="tn">24</span><span class="tt">손가락</span></a></li><li><a href="#ch25" data-ch="25"><span class="tn">25</span><span class="tt">택</span></a></li><li><a href="#ch26" data-ch="26"><span class="tn">26</span><span class="tt">하나</span></a></li><li><a href="#ch27" data-ch="27"><span class="tn">27</span><span class="tt">그 손</span></a></li><li><a href="#ch28" data-ch="28"><span class="tn">28</span><span class="tt">곧게 갔구나</span></a></li><li><a href="#ch29" data-ch="29"><span class="tn">29</span><span class="tt">종의 장례</span></a></li><li><a href="#ch30" data-ch="30"><span class="tn">30</span><span class="tt">이름</span></a></li><li><a href="#ch31" data-ch="31"><span class="tn">31</span><span class="tt">서쪽</span></a></li><li><a href="#cast" data-go="cast"><span class="tn">부록</span><span class="tt">인물 소개</span></a></li><li><a href="#crests" data-go="crests"><span class="tn">부록</span><span class="tt">오계 문장</span></a></li><li><a href="#maps" data-go="maps"><span class="tn">부록</span><span class="tt">지도</span></a></li></ol></div>
 <div class="sheet" id="setSheet" role="dialog" aria-label="설정"><div class="grip"></div><h3>읽기 설정</h3>
   <div class="row"><span>글자 크기</span><div class="seg"><button id="fsDown" aria-label="작게">가−</button><button id="fsUp" aria-label="크게">가+</button></div></div>
   <div class="row"><span>화면</span><div class="seg" id="themeSeg"><button data-t="">자동</button><button data-t="light">낮</button><button data-t="dark">밤</button></div></div>
+  <div class="row"><span>읽는 방식</span><div class="seg" id="modeSeg"><button data-m="scroll">스크롤</button><button data-m="page">쪽 넘김</button></div></div>
+  <div class="row" id="animRow"><span>넘김 효과</span><div class="seg" id="animSeg"><button data-a="book">책장</button><button data-a="slide">밀기</button><button data-a="none">없음</button></div></div>
   <div class="row"><span>홈 화면에 추가</span><button class="btn" id="installRow">방법 보기</button></div>
   <div class="row"><span>언어</span><a class="btn" href="en/" style="text-decoration:none;line-height:40px">English</a></div>
 </div>
@@ -270,6 +292,7 @@ a { color:inherit; }
 <script>
 (function(){
   var TITLES = {"1": "아버지가 나를 쐈다", "2": "주운 화살", "3": "매 서른", "4": "끊는 활", "5": "빗나간 화살", "6": "우물", "7": "우물 속", "8": "산막", "9": "넘기기", "10": "안 훔쳤다", "11": "넘은 사람", "12": "쥐는 법", "13": "돌아온 사람들", "14": "메기는 소리 받는 소리", "15": "앞니", "16": "걔는 지가 와", "17": "맨 끝 줄", "18": "맨발의 손님", "19": "익는 것", "20": "다섯 줄", "21": "일곱 그릇", "22": "겨루기", "23": "틀", "24": "손가락", "25": "택", "26": "하나", "27": "그 손", "28": "곧게 갔구나", "29": "종의 장례", "30": "이름", "31": "서쪽"};
+  var P = null;
   var LS = {
     get: function(k){ try { return localStorage.getItem(k); } catch(e) { return null; } },
     set: function(k,v){ try { localStorage.setItem(k,v); } catch(e) {} }
@@ -352,13 +375,14 @@ a { color:inherit; }
   $('tocBtn2').onclick = function(){ openSheet('tocSheet'); };
   $('openSet').onclick = function(){ openSheet('setSheet'); };
   $('toc').addEventListener('click', function(e){ var a=e.target.closest('a'); if (!a) return; e.preventDefault(); closeSheets();
-    if (a.dataset.go) { var t=$(a.dataset.go); if (t) { window.scrollTo({top: t.getBoundingClientRect().top + window.scrollY - barH() + 40}); lastY = window.scrollY; } }
+    if (a.dataset.go && P && P.mode()==='page') P.openSection(a.dataset.go, 0);
+    else if (a.dataset.go) { var t=$(a.dataset.go); if (t) { window.scrollTo({top: t.getBoundingClientRect().top + window.scrollY - barH() + 40}); lastY = window.scrollY; } }
     else goChapter(+a.dataset.ch); });
 
   /* --- settings --- */
   var sizes=[15,16,17,18,19,20,22,24];
   function curFs(){ return parseInt(getComputedStyle(document.documentElement).getPropertyValue('--fs')) || 18; }
-  function setFs(v){ var anchor = currentPara(); document.documentElement.style.setProperty('--fs', v+'px'); LS.set('hrhs-font', v); if (anchor) jumpTo(anchor, false); }
+  function setFs(v){ var anchor = currentPara(); document.documentElement.style.setProperty('--fs', v+'px'); LS.set('hrhs-font', v); if (P && P.isOpen()) P.relayout(); else if (anchor) jumpTo(anchor, false); }
   $('fsUp').onclick = function(){ var c=curFs(); var n=sizes.find(function(s){ return s>c; }); if (n) setFs(n); };
   $('fsDown').onclick = function(){ var c=curFs(); var n=sizes.slice().reverse().find(function(s){ return s<c; }); if (n) setFs(n); };
   function paintTheme(){ var t=document.documentElement.dataset.theme||''; document.querySelectorAll('#themeSeg button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.t===t ? 'true':'false'); }); }
@@ -368,6 +392,7 @@ a { color:inherit; }
   /* --- reading position --- */
   function barH(){ return bar.getBoundingClientRect().height; }
   function currentPara(){
+    if (P && P.isOpen()) return P.anchor();
     /* probe downward from just under the bar until we hit a paragraph; gaps between paragraphs return the section */
     var x = window.innerWidth/2, y0 = barH() + 20;
     /* elementsFromPoint looks through sheets and toasts that may be sliding over the text */
@@ -384,9 +409,9 @@ a { color:inherit; }
   }
   /* setFs keeps the reader on the same paragraph; the maps section is a fine anchor too */
   function chOf(id){ var m=/^c(\d+)-/.exec(id||''); return m ? +m[1] : 0; }
-  function jumpTo(id, smooth){ var el=document.getElementById(id); if (!el) return false;
+  function jumpTo(id, smooth){ if (P && P.mode()==='page') return P.openAt(id); var el=document.getElementById(id); if (!el) return false;
     var top = el.getBoundingClientRect().top + window.scrollY - barH() - 16; window.scrollTo({top: top, behavior: smooth ? 'smooth':'auto'}); lastY = window.scrollY; return true; }
-  function goChapter(n){ var el=document.getElementById('ch'+n); if (!el) return; window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - barH() + 40, behavior:'auto'}); lastY = window.scrollY; bar.classList.remove('hide'); }
+  function goChapter(n){ if (P && P.mode()==='page') return P.openSection('ch'+n, 0); var el=document.getElementById('ch'+n); if (!el) return; window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - barH() + 40, behavior:'auto'}); lastY = window.scrollY; bar.classList.remove('hide'); }
 
   var maxRead = +(LS.get('hrhs-max')||0);
   function paintToc(cur){ document.querySelectorAll('.toc a').forEach(function(a){ var n=+a.dataset.ch; a.classList.toggle('cur', n===cur); a.classList.toggle('read', n<maxRead); }); }
@@ -394,6 +419,7 @@ a { color:inherit; }
   var lastY = window.scrollY, ticking=false, lastSaved='', restoring=true;
   try { history.scrollRestoration = 'manual'; } catch(e) {}
   function onScroll(){
+    if (P && P.isOpen()) { P.repaint(); ticking=false; return; }
     var y = window.scrollY;
     if (y > lastY + 6 && y > 200) bar.classList.add('hide'); else if (y < lastY - 6) bar.classList.remove('hide');
     lastY = y;
@@ -434,16 +460,237 @@ a { color:inherit; }
       $('resumeBtn').setAttribute('href', '#' + saved);
       $('resumeBtn').onclick = function(e){ e.preventDefault(); jumpTo(saved, false); };
       go = function(){ jumpTo(saved, false); };
-      toast(ch + '장 「' + TITLES[ch] + '」 읽던 자리에서 이어 읽어요.', '처음으로', function(){ window.scrollTo(0,0); });
+      toast(ch + '장 「' + TITLES[ch] + '」 읽던 자리에서 이어 읽어요.', '처음으로', function(){ if (P && P.isOpen()) P.close(); window.scrollTo(0,0); });
     }
     go();
     paintToc(chOf(saved||''));
     var settle = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
     var done = false;
-    function finish(){ if (done) return; done = true; go(); setTimeout(function(){ go(); restoring = false; bar.classList.remove('hide'); onScroll(); }, 80); }
+    function finish(){ if (done) return; done = true; go(); setTimeout(function(){ go(); restoring = false; if (!(P && P.isOpen())) bar.classList.remove('hide'); onScroll(); }, 80); }
     settle.then(finish, finish);
     setTimeout(finish, 3000);
   });
+
+  /* --- page-turn reading (쪽 넘김) --- */
+  P = (function(){
+    var pager=$('pager'), pv=$('pv'), stage=$('pstage'), pcol=$('pcol'), phead=$('phead'), pfoot=$('pfoot');
+    var root=document.documentElement;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var mode = LS.get('hrhs-mode') === 'page' ? 'page' : 'scroll';
+    var anim = LS.get('hrhs-anim') || (reduce ? 'none' : 'book');
+    var secs = [].slice.call(document.querySelectorAll('main > section.ch, main > section.appx'));
+    var cur = -1, page = 0, pages = 1, map = [], G = null, busy = false, open = false;
+    var NAMES = {maps:'부록 · 지도', cast:'부록 · 인물 소개', crests:'부록 · 오계 문장', talk:'댓글'};
+
+    function secIdx(id){ for (var i=0;i<secs.length;i++) if (secs[i].id===id) return i; return -1; }
+    function titleOf(i){ var s=secs[i]; if (!s) return ''; if (NAMES[s.id]) return NAMES[s.id]; var n=+s.getAttribute('data-ch'); return n + '장 · ' + TITLES[n]; }
+
+    /* columns: one page on phones, two side by side on wide screens. The gap keeps the next page just off screen. */
+    function geom(){
+      var W = window.innerWidth, H = pv.clientHeight;
+      var fs = parseFloat(getComputedStyle(root).getPropertyValue('--fs')) || 18;
+      var measure = fs * 34;
+      var cols = W >= 980 ? 2 : 1, side = W < 600 ? 22 : 44, colW, gap, left;
+      if (cols === 1) { colW = Math.floor(Math.min(measure, W - side*2)); left = Math.floor((W - colW)/2); gap = Math.max(left, 1); }
+      else { gap = side*2; colW = Math.floor(Math.min(measure, (W - side*2 - gap)/2)); gap = Math.max(gap, Math.ceil((W - 2*colW)/3)); left = Math.floor((W - 2*colW - gap)/2); }
+      pager.style.setProperty('--ph', H + 'px');
+      return {W:W, H:H, cols:cols, colW:colW, gap:gap, left:left, step:cols*(colW+gap)};
+    }
+    function styleCol(node){
+      node.style.cssText = 'left:'+G.left+'px;width:'+(G.cols*G.colW+(G.cols-1)*G.gap)+'px;height:'+G.H+'px;column-width:'+G.colW+'px;column-count:'+G.cols+';column-gap:'+G.gap+'px;';
+    }
+    function fill(node, i){
+      var s = secs[i], c = s.cloneNode(true);
+      [].forEach.call(c.querySelectorAll('[id]'), function(n){ n.setAttribute('data-id', n.id); n.removeAttribute('id'); });
+      [].forEach.call(c.querySelectorAll('img[loading]'), function(im){ im.removeAttribute('loading'); });
+      node.className = 'pcol ' + s.className;
+      node.textContent = '';
+      while (c.firstChild) node.appendChild(c.firstChild);
+      var e = document.createElement('span'); e.className = 'pend'; node.appendChild(e);
+    }
+    function pageAt(node, r0){ var rs = node.getClientRects(); return rs.length ? Math.max(0, Math.floor((rs[0].left - r0 + 2) / G.step)) : -1; }
+    function countPages(node){ var r0 = node.getBoundingClientRect().left; var end = node.querySelector('.pend').getBoundingClientRect().left - r0; return Math.max(1, Math.floor((end + 2) / G.step) + 1); }
+    function measure(){
+      var r0 = pcol.getBoundingClientRect().left;
+      pages = countPages(pcol);
+      map = [];
+      [].forEach.call(pcol.querySelectorAll('p[data-id]'), function(p){ var pg = pageAt(p, r0); if (pg >= 0) map.push([p.getAttribute('data-id'), pg]); });
+    }
+    function anchor(){
+      if (cur < 0) return null;
+      for (var i=0;i<map.length;i++) { if (map[i][1] === page) return map[i][0]; if (map[i][1] > page) return i > 0 ? map[i-1][0] : map[i][0]; }
+      return map.length && page > 0 ? map[map.length-1][0] : secs[cur].id;
+    }
+    function paint(){
+      if (cur < 0) return;
+      var t = titleOf(cur); phead.textContent = t; where.textContent = t;
+      pfoot.textContent = (page+1) + ' / ' + pages;
+      prog.style.width = ((page+1)/pages*100) + '%';
+      var id = anchor(), ch = chOf(id);
+      if (ch && id !== lastSaved) { lastSaved = id; LS.set('hrhs-pos', id); if (ch > maxRead) { maxRead = ch; LS.set('hrhs-max', ch); } paintToc(ch); }
+    }
+    function show(p){ page = Math.max(0, Math.min(pages-1, p)); pcol.style.transform = 'translateX(' + (-page*G.step) + 'px)'; paint(); }
+    function load(i, pg, id){
+      cur = i; G = geom(); fill(pcol, i); styleCol(pcol); pcol.style.transform = 'none'; measure();
+      if (id) { for (var k=0;k<map.length;k++) if (map[k][0] === id) { pg = map[k][1]; break; } }
+      if (pg === 'last') pg = pages - 1;
+      show(pg || 0);
+    }
+    function openUI(){ if (!open) { open = true; root.classList.add('pgopen'); pager.classList.add('on'); bar.classList.add('hide'); } }
+    function openSection(id, pg){ var i = secIdx(id); if (i < 0) return false; openUI(); load(i, pg); return true; }
+    function openAt(id){
+      var el = document.getElementById(id); if (!el) return false;
+      var s = el.closest('main > section'); var i = s ? secIdx(s.id) : -1; if (i < 0) return false;
+      openUI(); load(i, 0, id === s.id ? null : id); return true;
+    }
+    function close(){ open = false; cur = -1; root.classList.remove('pgopen'); pager.classList.remove('on'); bar.classList.remove('hide'); }
+    function relayout(){
+      if (!open || cur < 0 || busy) return;
+      var id = anchor(), ratio = page / pages;
+      if (id && id !== secs[cur].id) load(cur, 0, id); else { load(cur, 0); show(Math.floor(ratio * pages)); }
+    }
+
+    /* turning */
+    function target(dir){
+      if (dir > 0) { if (page < pages-1) return {i:cur, pg:page+1}; if (cur < secs.length-1) return {i:cur+1, pg:0}; return null; }
+      if (page > 0) return {i:cur, pg:page-1}; if (cur > 0) return {i:cur-1, pg:'last'}; return {cover:true};
+    }
+    function commitTo(t){ if (t.i === cur) show(t.pg); else load(t.i, t.pg); }
+    function sheetOf(i, pg){
+      var sh = document.createElement('div'); sh.className = 'psheet';
+      var col;
+      if (i === cur) { col = pcol.cloneNode(true); col.removeAttribute('id'); }
+      else { col = document.createElement('div'); fill(col, i); styleCol(col); }
+      sh.appendChild(col);
+      var shade = document.createElement('div'); shade.className = 'pshade'; sh.appendChild(shade);
+      pv.appendChild(sh);
+      if (pg === 'last') pg = countPages(col) - 1;
+      col.style.transform = 'translateX(' + (-pg*G.step) + 'px)';
+      return sh;
+    }
+    function begin(dir){
+      var t = target(dir); if (!t) return null;
+      if (t.cover) { close(); window.scrollTo(0, 0); return null; }
+      if (anim === 'none') { commitTo(t); return null; }
+      var T = {dir:dir, t:t, a:anim, back:{i:cur, pg:page}, p:0};
+      if (dir > 0) { T.sheet = sheetOf(cur, page); commitTo(t); }
+      else T.sheet = sheetOf(t.i, t.pg);
+      T.sheet.classList.add(anim);
+      frame(T, 0);
+      return T;
+    }
+    function frame(T, p){
+      var s = T.sheet.style, sh = T.sheet.lastChild.style, W = G.W;
+      if (T.a === 'book') {
+        var k = T.dir > 0 ? p : 1 - p;
+        s.transform = 'rotateY(' + (-100*k) + 'deg)';
+        sh.opacity = Math.min(1, k*1.3);
+      } else {
+        s.transform = 'translateX(' + (T.dir > 0 ? -p*W : -(1-p)*W) + 'px)';
+        stage.style.transform = 'translateX(' + (T.dir > 0 ? (1-p)*W : p*W) + 'px)';
+      }
+    }
+    function finish(T, ok){
+      if (T.dir > 0 && !ok) commitTo(T.back);
+      if (T.dir < 0 && ok) commitTo(T.t);
+      T.sheet.remove(); stage.style.transform = '';
+    }
+    function animate(T, from, to, done){
+      var dur = (T.a === 'book' ? 460 : 300) * Math.max(.35, Math.abs(to - from)), t0 = null;
+      function step(ts){
+        if (t0 === null) t0 = ts;
+        var x = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - x, 3);
+        frame(T, from + (to - from) * e);
+        if (x < 1) requestAnimationFrame(step); else done();
+      }
+      requestAnimationFrame(step);
+    }
+    function go(dir){
+      if (busy) return;
+      var T = begin(dir); if (!T) return;
+      busy = true; animate(T, 0, 1, function(){ finish(T, true); busy = false; });
+    }
+
+    /* taps and swipes */
+    var sx = null, sy = 0, st = 0, drag = null, moved = false;
+    pager.addEventListener('pointerdown', function(e){
+      if (busy || e.button > 0 || e.target.closest('a,button')) { sx = null; return; }
+      sx = e.clientX; sy = e.clientY; st = performance.now(); moved = false; drag = null;
+    });
+    pager.addEventListener('pointermove', function(e){
+      if (sx === null) return;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      if (!moved) {
+        if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          moved = true; drag = begin(dx < 0 ? 1 : -1); if (drag) busy = true;
+          try { pager.setPointerCapture(e.pointerId); } catch (_) {}
+        } else if (Math.abs(dy) > 12) moved = true;
+      }
+      if (drag) { drag.p = Math.min(1, Math.max(0, (drag.dir > 0 ? -dx : dx) / G.W)); frame(drag, drag.p); }
+    });
+    function end(e){
+      if (sx === null) return;
+      var dx = e.clientX - sx, dt = performance.now() - st;
+      if (drag) {
+        var T = drag; drag = null;
+        var ok = e.type !== 'pointercancel' && (T.p > .25 || (dt < 320 && Math.abs(dx) > 30 && (T.dir > 0 ? dx < 0 : dx > 0)));
+        animate(T, T.p, ok ? 1 : 0, function(){ finish(T, ok); busy = false; });
+      } else if (!moved && e.type === 'pointerup') {
+        var x = e.clientX, W = window.innerWidth;
+        if (x < W * .3) go(-1); else if (x > W * .7) go(1); else bar.classList.toggle('hide');
+      }
+      sx = null;
+    }
+    pager.addEventListener('pointerup', end);
+    pager.addEventListener('pointercancel', end);
+    pager.addEventListener('click', function(e){
+      var a = e.target.closest('a'); if (!a) return;
+      var h = a.getAttribute('href') || '';
+      if (h.charAt(0) !== '#') return;
+      e.preventDefault(); e.stopPropagation();
+      var id = h.slice(1);
+      if (secIdx(id) >= 0) { openSection(id, 0); return; }
+      var n = pcol.querySelector('[data-id="' + id + '"]');
+      if (n) show(pageAt(n, pcol.getBoundingClientRect().left) + page);
+    });
+    document.addEventListener('keydown', function(e){
+      if (!open || document.querySelector('.sheet.on')) return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(1); }
+      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
+    });
+    var wheelAt = 0;
+    pager.addEventListener('wheel', function(e){
+      e.preventDefault();
+      var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (Math.abs(d) < 12 || performance.now() - wheelAt < 450) return;
+      wheelAt = performance.now(); go(d > 0 ? 1 : -1);
+    }, {passive:false});
+    var rz;
+    window.addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(relayout, 160); });
+    pcol.addEventListener('load', function(){ clearTimeout(rz); rz = setTimeout(relayout, 160); }, true);
+
+    /* settings: scroll or pages, and the turning effect */
+    function paintSeg(){
+      [].forEach.call(document.querySelectorAll('#modeSeg button'), function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-m') === mode ? 'true' : 'false'); });
+      [].forEach.call(document.querySelectorAll('#animSeg button'), function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-a') === anim ? 'true' : 'false'); });
+      $('animRow').classList.toggle('off', mode !== 'page');
+    }
+    function setMode(m){
+      if (m === mode) return;
+      var id = open ? anchor() : currentPara();
+      if (m === 'page') { mode = 'page'; LS.set('hrhs-mode', 'page'); paintSeg(); if (id) openAt(id); }
+      else {
+        mode = 'scroll'; LS.set('hrhs-mode', 'scroll'); close(); paintSeg();
+        if (id) { var el = document.getElementById(id); if (el) { window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - barH() - 16}); lastY = window.scrollY; } }
+      }
+    }
+    [].forEach.call(document.querySelectorAll('#modeSeg button'), function(b){ b.onclick = function(){ setMode(b.getAttribute('data-m')); closeSheets(); }; });
+    [].forEach.call(document.querySelectorAll('#animSeg button'), function(b){ b.onclick = function(){ anim = b.getAttribute('data-a'); LS.set('hrhs-anim', anim); paintSeg(); }; });
+    paintSeg();
+
+    return { mode: function(){ return mode; }, isOpen: function(){ return open; }, anchor: anchor, openAt: openAt,
+      openSection: openSection, close: close, relayout: relayout, repaint: paint, go: go };
+  })();
 
   /* offline copy */
   if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(function(){}); }
