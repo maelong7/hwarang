@@ -39,9 +39,9 @@ def pic(name):
 COVER = pic('cover.jpg')
 MAPS = [m for m in [(pic(f), cap) for f, cap in PART.get('maps', [['map-route.jpg', '1부에서 걸은 길'], ['map-city.jpg', '서라벌']])] if m[0]]
 # appendix after the last chapter: character notes and the five crests (tools/cast.json, pictures in <out>/img/cast/)
-_cast_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cast.json')
+_cast_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), PART.get('cast_file', 'cast.json'))
 CAST = json.load(open(_cast_path, encoding='utf-8')) if os.path.exists(_cast_path) and PART.get('cast', True) else None
-if CAST and not pic('cast/sol.jpg'): CAST = None
+if CAST and not pic('cast/' + CAST['people'][0]['sheets'][0][0]): CAST = None
 
 total = sum(len(i[1]) for c in chapters for i in c['items'] if i[0] != 'brk')
 _gz_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'giscus.json')
@@ -52,7 +52,7 @@ toc_items = ''.join(
     f'<span class="tt">{esc(c["title"])}</span></a></li>' for c in chapters)
 if CAST:
     toc_items += '<li><a href="#cast" data-go="cast"><span class="tn">부록</span><span class="tt">인물 소개</span></a></li>'
-    toc_items += '<li><a href="#crests" data-go="crests"><span class="tn">부록</span><span class="tt">오계 문장</span></a></li>'
+    if CAST.get('crests'): toc_items += '<li><a href="#crests" data-go="crests"><span class="tn">부록</span><span class="tt">오계 문장</span></a></li>'
 if MAPS:
     toc_items += '<li><a href="#maps" data-go="maps"><span class="tn">부록</span><span class="tt">지도</span></a></li>'
 if GISCUS:
@@ -94,6 +94,7 @@ if CAST:
                      f'<p class="who">{esc(p["who"])}</p></header><p class="pline">{p["line"]}</p>{figs}<dl>{facts}</dl></article>')
     parts.append(f'<section class="appx cast" id="cast"><header><p class="chn">부록</p><h2>인물 소개</h2></header>'
                  f'<p class="lead">{esc(CAST["intro"])}</p><nav class="pidx" aria-label="인물 바로 가기">{idx}</nav>' + ''.join(cards) + '</section>')
+if CAST and CAST.get('crests'):
     C = CAST['crests']
     items = ''.join(f'<figure class="crest">{img_tag(c["img"], c["name"] + " 문장")}<figcaption><b>{esc(c["name"])}</b>'
                     f'<span class="crank">{esc(c["rank"])}</span><span class="cline">{esc(c["line"])}</span><span class="cwho">{esc(c["who"])}</span></figcaption></figure>'

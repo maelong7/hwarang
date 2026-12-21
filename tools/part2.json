@@ -5,7 +5,6 @@
  "key": "hrhs2",
  "fin": "2부 끝",
  "en": false,
- "cast": false,
  "links": [
   [
    "../",
@@ -37,5 +36,6 @@
    "길을 잃은 화살",
    true
   ]
- ]
+ ],
+ "cast_file": "cast2.json"
 }
