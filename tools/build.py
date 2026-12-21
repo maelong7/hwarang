@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Build the static reader site from chapters.json.
 
-usage: python3 build.py <chapters.json> <out_dir> <site_url> <version>
+usage: python3 build.py <chapters.json> <out_dir> <site_url> <version> [part.json]
 site_url is the absolute address the site will live at (for link previews).
+part.json (optional) holds what differs between the books: titles, the storage key for the reading place,
+maps, links to the other books. Without it the build is Part One.
 """
 import html, json, sys, os
 
@@ -10,10 +12,17 @@ src, out, site_url, version = sys.argv[1], sys.argv[2], sys.argv[3].rstrip('/') 
 chapters = json.load(open(src, encoding='utf-8'))
 os.makedirs(out, exist_ok=True)
 
-TITLE = '화랑화살'
-SUB = '1부 · 과녁 뒤의 아이'
-LINE = '못 쏘는 아이가, 남이 버린 화살로, 아무도 못 끊는 것을 끊는다.'
+PART = json.load(open(sys.argv[5], encoding='utf-8')) if len(sys.argv) > 5 else {}
+TITLE = PART.get('title', '화랑화살')
+SUB = PART.get('sub', '1부 · 과녁 뒤의 아이')
+LINE = PART.get('line', '못 쏘는 아이가, 남이 버린 화살로, 아무도 못 끊는 것을 끊는다.')
 AUTHOR = '모노로니'
+KEY = PART.get('key', 'hrhs')            # localStorage prefix for the reading place, one per book
+FIN = PART.get('fin', '1부 끝')
+EN = PART.get('en', True)               # an English edition sits in en/
+LINKS = PART.get('links', [['2/', '2부 「길을 잃은 화살」']])   # other books, shown on the cover and in settings
+AFTER = PART.get('after', ['2/', '2부 「길을 잃은 화살」 이어 읽기'])  # link under the last chapter
+SW_SKIP = PART.get('sw_skip', ['/en/', '/2/'])   # paths that have their own service worker
 esc = html.escape
 
 # optional pictures, copied into <out>/img/ before building
@@ -24,10 +33,10 @@ def pic(name):
     w, h = Image.open(path).size
     return {'src': 'img/' + name, 'w': w, 'h': h}
 COVER = pic('cover.jpg')
-MAPS = [m for m in [(pic('map-route.jpg'), '1부에서 걸은 길'), (pic('map-city.jpg'), '서라벌')] if m[0]]
+MAPS = [m for m in [(pic(f), cap) for f, cap in PART.get('maps', [['map-route.jpg', '1부에서 걸은 길'], ['map-city.jpg', '서라벌']])] if m[0]]
 # appendix after the last chapter: character notes and the five crests (tools/cast.json, pictures in <out>/img/cast/)
 _cast_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cast.json')
-CAST = json.load(open(_cast_path, encoding='utf-8')) if os.path.exists(_cast_path) else None
+CAST = json.load(open(_cast_path, encoding='utf-8')) if os.path.exists(_cast_path) and PART.get('cast', True) else None
 if CAST and not pic('cast/sol.jpg'): CAST = None
 
 total = sum(len(i[1]) for c in chapters for i in c['items'] if i[0] != 'brk')
@@ -59,7 +68,8 @@ for idx, c in enumerate(chapters):
         end = (f'<a class="next" href="#ch{nxt["n"]}"><span>다음 장</span>'
                f'<b>{nxt["n"]}장 · {esc(nxt["title"])}</b></a>')
     else:
-        end = '<p class="fin">1부 끝</p>' + ('<a class="talkgo" href="#talk">댓글 남기기</a>' if GISCUS else '')
+        end = (f'<p class="fin">{esc(FIN)}</p>' + (f'<a class="next" href="{AFTER[0]}"><span>다음 이야기</span><b>{esc(AFTER[1])}</b></a>' if AFTER else '')
+               + ('<a class="talkgo" href="#talk">댓글 남기기</a>' if GISCUS else ''))
     parts.append(
         f'<section class="ch" id="ch{n}" data-ch="{n}" data-title="{esc(c["title"])}">'
         f'<header><p class="chn">{n}장</p><h2>{esc(c["title"])}</h2></header>'
@@ -125,13 +135,13 @@ page = f'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{TITLE} {SUB}</title>
-<meta name="description" content="{esc(LINE)}">
+<meta name="description" content="{esc(LINE or TITLE + " " + SUB)}">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f3ece0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="book">
 <meta property="og:title" content="{TITLE} {SUB}">
-<meta property="og:description" content="{esc(LINE)}">
+<meta property="og:description" content="{esc(LINE or TITLE + " " + SUB)}">
 <meta property="og:image" content="{site_url}{OG}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -332,18 +342,18 @@ a {{ color:inherit; }}
 <main class="wrap">
   <section class="cover" id="top">
     {COVER_HTML}
-    <p class="line">{esc(LINE).replace('화살로, ', '화살로,<br>')}</p>
+    {f'<p class="line">' + esc(LINE).replace('화살로, ', '화살로,<br>') + '</p>' if LINE else ''}
     <div class="go">
       <a class="pill solid" id="resumeBtn" href="#ch1">처음부터 읽기</a>
       <button class="pill" id="tocBtn2" type="button">목차</button>
     </div>
     <p class="meta">{AUTHOR} 지음 · {len(chapters)}장 · 약 {round(total/10000)}만 자</p>
-    <p class="lang"><a href="en/">Read in English</a></p>
+    {''.join(f'<p class="lang"><a href="{h}">{esc(t)}</a></p>' for h, t in LINKS)}{'<p class="lang"><a href="en/">Read in English</a></p>' if EN else ''}
   </section>
 {chapter_html}
 </main>
 
-<div class="pager" id="pager"><div class="phead" id="phead"></div><div class="pv" id="pv"><div class="pstage" id="pstage"><div class="pcol" id="pcol"></div></div></div><div class="pfoot" id="pfoot"></div></div>
+<div class="pager" id="pager"><div class="phead" id="phead"></div><button class="pmenu" id="pmenu" type="button" aria-label="메뉴 열기">☰</button><div class="pv" id="pv"><div class="pstage" id="pstage"><div class="pcol" id="pcol"></div></div><div class="pspine" id="pspine"></div></div><div class="pfoot" id="pfoot"></div></div>
 
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="tocSheet" role="dialog" aria-label="목차"><div class="grip"></div><h3>목차</h3><ol class="toc" id="toc">{toc_items}</ol></div>
@@ -353,7 +363,8 @@ a {{ color:inherit; }}
   <div class="row"><span>읽는 방식</span><div class="seg" id="modeSeg"><button data-m="scroll">스크롤</button><button data-m="page">쪽 넘김</button></div></div>
   <div class="row" id="animRow"><span>넘김 효과</span><div class="seg" id="animSeg"><button data-a="book">책장</button><button data-a="slide">밀기</button><button data-a="none">없음</button></div></div>
   <div class="row"><span>홈 화면에 추가</span><button class="btn" id="installRow">방법 보기</button></div>
-  <div class="row"><span>언어</span><a class="btn" href="en/" style="text-decoration:none;line-height:40px">English</a></div>
+  {''.join(f'<div class="row"><span>{esc(t.split(" ")[0])}</span><a class="btn" href="{h}" style="text-decoration:none;line-height:40px">{esc(t.split(" ", 1)[1] if " " in t else t)}</a></div>' for h, t in LINKS)}
+  {'<div class="row"><span>언어</span><a class="btn" href="en/" style="text-decoration:none;line-height:40px">English</a></div>' if EN else ''}
 </div>
 
 <div class="toast" id="toast" role="status"><span class="msg" id="toastMsg"></span><button id="toastAct"></button><button class="x" id="toastX" aria-label="닫기">✕</button></div>
@@ -363,6 +374,7 @@ a {{ color:inherit; }}
 <script>
 (function(){{
   var TITLES = {titles_js};
+  var KEY = '{KEY}';
   var P = null;
   var LS = {{
     get: function(k){{ try {{ return localStorage.getItem(k); }} catch(e) {{ return null; }} }},
@@ -484,13 +496,16 @@ a {{ color:inherit; }}
     var top = el.getBoundingClientRect().top + window.scrollY - barH() - 16; window.scrollTo({{top: top, behavior: smooth ? 'smooth':'auto'}}); lastY = window.scrollY; return true; }}
   function goChapter(n){{ if (P && P.mode()==='page') return P.openSection('ch'+n, 0); var el=document.getElementById('ch'+n); if (!el) return; window.scrollTo({{top: el.getBoundingClientRect().top + window.scrollY - barH() + 40, behavior:'auto'}}); lastY = window.scrollY; bar.classList.remove('hide'); }}
 
-  var maxRead = +(LS.get('hrhs-max')||0);
+  var maxRead = +(LS.get(KEY + '-max')||0);
   function paintToc(cur){{ document.querySelectorAll('.toc a').forEach(function(a){{ var n=+a.dataset.ch; a.classList.toggle('cur', n===cur); a.classList.toggle('read', n<maxRead); }}); }}
 
   var lastY = window.scrollY, ticking=false, lastSaved='', restoring=true;
   try {{ history.scrollRestoration = 'manual'; }} catch(e) {{}}
   function onScroll(){{
     if (P && P.isOpen()) {{ P.repaint(); ticking=false; return; }}
+    /* in page mode, scrolling down past the cover opens the pages at that spot */
+    if (P && P.mode()==='page' && !restoring) {{ var cv = document.querySelector('.cover');
+      if (cv && cv.getBoundingClientRect().bottom < window.innerHeight * .4) {{ var at = currentPara(); if (at && P.openAt(at)) {{ ticking=false; return; }} }} }}
     var y = window.scrollY;
     if (y > lastY + 6 && y > 200) bar.classList.add('hide'); else if (y < lastY - 6) bar.classList.remove('hide');
     lastY = y;
@@ -498,7 +513,7 @@ a {{ color:inherit; }}
     var id = currentPara(), ch = chOf(id);
     var APPX = {{maps:'부록 · 지도', cast:'부록 · 인물 소개', crests:'부록 · 오계 문장', talk:'댓글'}};
     where.textContent = APPX[id] ? APPX[id] : ch ? (ch + '장 · ' + TITLES[ch]) : '{TITLE}';
-    if (!restoring && ch && id !== lastSaved) {{ lastSaved = id; LS.set('hrhs-pos', id); if (ch > maxRead) {{ maxRead = ch; LS.set('hrhs-max', ch); }} paintToc(ch); }}
+    if (!restoring && ch && id !== lastSaved) {{ lastSaved = id; LS.set(KEY + '-pos', id); if (ch > maxRead) {{ maxRead = ch; LS.set(KEY + '-max', ch); }} paintToc(ch); }}
     ticking=false;
   }}
   window.addEventListener('scroll', function(){{ if (!ticking) {{ ticking=true; requestAnimationFrame(onScroll); }} }}, {{passive:true}});
@@ -521,7 +536,7 @@ a {{ color:inherit; }}
   /* start: a chapter link (#ch12) wins, then the saved place */
   window.addEventListener('load', function(){{
     var m = /^#ch(\\d+)$/.exec(location.hash);
-    var saved = LS.get('hrhs-pos');
+    var saved = LS.get(KEY + '-pos');
     var go = function(){{}};
     if (m) {{ go = function(){{ goChapter(+m[1]); }}; history.replaceState(null,'',location.pathname+location.search); }}
     else if (saved && document.getElementById(saved)) {{
@@ -557,7 +572,7 @@ manifest = {
     "name": f"{TITLE} {SUB}", "short_name": TITLE, "lang": "ko", "dir": "ltr",
     "start_url": "./", "scope": "./", "display": "standalone",
     "background_color": "#f3ece0", "theme_color": "#f3ece0",
-    "description": LINE,
+    "description": LINE or f"{TITLE} {SUB}",
     "icons": [
         {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
         {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
@@ -566,13 +581,14 @@ manifest = {
 }
 json.dump(manifest, open(os.path.join(out, 'manifest.webmanifest'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
-sw = f'''const CACHE = 'hrhs-{version}';
+sw = f'''const CACHE = '{KEY}-{version}';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'{", 'img/cover.jpg'" if COVER else ''}];
 self.addEventListener('install', e => {{ e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); }});
-self.addEventListener('activate', e => {{ e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); }});
+self.addEventListener('activate', e => {{ e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k.indexOf('{KEY}-') === 0 && k.indexOf('hrhs-en-') !== 0).map(k => caches.delete(k)))).then(() => self.clients.claim())); }});
 self.addEventListener('fetch', e => {{
   const req = e.request; if (req.method !== 'GET') return;
-  if (new URL(req.url).pathname.indexOf('/en/') !== -1) return;  // the English site has its own worker
+  const path = new URL(req.url).pathname;
+  if ({json.dumps(SW_SKIP)}.some(p => path.indexOf(p) !== -1)) return;  // other books have their own worker
   if (req.mode === 'navigate') {{
     // newest text when online, saved copy when offline
     e.respondWith(fetch(req).then(r => {{ const c = r.clone(); caches.open(CACHE).then(x => x.put('index.html', c)); return r; }}).catch(() => caches.match('index.html')));

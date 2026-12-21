@@ -4,14 +4,25 @@
 html.pgopen, html.pgopen body { overflow:hidden; }
 .phead { position:absolute; left:0; right:0; top:calc(env(safe-area-inset-top) + 12px); padding:0 64px; text-align:center; font:13px var(--ui); color:var(--soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .pfoot { position:absolute; left:0; right:0; bottom:calc(env(safe-area-inset-bottom) + 10px); text-align:center; font:12px var(--ui); color:var(--soft); letter-spacing:.04em; }
-.pv { position:absolute; left:0; right:0; top:calc(env(safe-area-inset-top) + 44px); bottom:calc(env(safe-area-inset-bottom) + 36px); overflow:hidden; perspective:2200px; }
+.pv { position:absolute; left:0; right:0; top:calc(env(safe-area-inset-top) + 44px); bottom:calc(env(safe-area-inset-bottom) + 36px); overflow:hidden; }
 .pstage { position:absolute; inset:0; }
 .pcol { position:absolute; top:0; margin:0; padding:0 !important; border:0 !important; column-fill:auto; }
 .pcol p { orphans:2; widows:2; }
 .pcol .ch-h, .pcol header, .pcol figure, .pcol .next, .pcol .crest, .pcol .pc dl div { break-inside:avoid; }
 .pcol img { width:auto !important; max-width:100%; max-height:calc(var(--ph, 600px) - 3.5em); margin-left:auto; margin-right:auto; }
 .pcol .creststrip img, .pcol .crestgrid img { max-height:none; width:100% !important; }
-.psheet { position:absolute; inset:0; background:var(--paper); overflow:hidden; transform-origin:left center; -webkit-backface-visibility:hidden; backface-visibility:hidden; will-change:transform; }
-.psheet.book { box-shadow:4px 0 26px rgba(0,0,0,.22); }
-.pshade { position:absolute; inset:0; pointer-events:none; opacity:0; background:linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.10) 55%, rgba(0,0,0,.32) 100%); }
+.psheet { position:absolute; inset:0; background:var(--paper); overflow:hidden; will-change:transform, clip-path; }
+.pcast, .pgloss { position:absolute; left:0; top:0; height:400vh; transform-origin:0 0; pointer-events:none; }
+.pcast { background:linear-gradient(90deg, rgba(0,0,0,.30), rgba(0,0,0,.10) 35%, rgba(0,0,0,0)); }
+.pflapw { position:absolute; inset:0; pointer-events:none; filter:drop-shadow(0 0 9px rgba(0,0,0,.28)); }
+.pflap { position:absolute; left:0; top:0; width:100%; height:100%; transform-origin:0 0; background:var(--paper); overflow:hidden; will-change:transform, clip-path; }
+.pinner { position:absolute; inset:0; transform-origin:0 0; }
+.pveil { position:absolute; inset:0; background:var(--paper); opacity:.9; }
+.pgloss { background:linear-gradient(90deg, rgba(0,0,0,.22), rgba(0,0,0,.05) 7%, rgba(255,255,255,.14) 20%, rgba(255,255,255,0) 50%, rgba(0,0,0,.06)); }
+.pspine { position:absolute; top:0; bottom:0; width:56px; margin-left:-28px; pointer-events:none; display:none;
+  background:linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,.06) 46%, rgba(0,0,0,.12) 50%, rgba(0,0,0,.06) 54%, rgba(0,0,0,0)); }
+.pmenu { position:absolute; z-index:2; top:calc(env(safe-area-inset-top) + 2px); right:6px; width:44px; height:40px; border:0; border-radius:8px;
+  background:transparent; color:var(--soft); font:20px/40px var(--ui); cursor:pointer; }
+.pmenu:active { background:var(--rule); }
+html.pgopen, html.pgopen body { overscroll-behavior:none; }
 #animRow.off { display:none; }

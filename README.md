@@ -16,3 +16,12 @@
 ## 쪽 넘김
 
 설정의 "읽는 방식"에서 스크롤과 쪽 넘김을 고른다. 쪽 넘김 화면은 `tools/pager.js`와 `tools/pager.css`에 있고, `tools/build.py`가 페이지에 넣는다. 넘김 효과는 책장, 밀기, 없음 세 가지다. 읽던 자리는 두 방식이 같은 문단 번호로 함께 기억한다.
+
+## 2부
+
+2부는 `2/`에 따로 있습니다. 같은 build.py에 책마다 다른 것만 담은 `tools/part2.json`을 다섯째 인자로 줍니다.
+
+    python3 tools/build.py tools/chapters1.json . https://maelong7.github.io/hwarang/ ko-<버전>
+    python3 tools/build.py tools/chapters2.json 2 https://maelong7.github.io/hwarang/2/ ko2-<버전> tools/part2.json
+
+읽던 자리는 1부가 `hrhs-pos`, 2부가 `hrhs2-pos`에 따로 저장됩니다. 글자 크기, 화면, 읽는 방식은 두 책이 함께 씁니다.
