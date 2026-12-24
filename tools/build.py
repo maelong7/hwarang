@@ -43,6 +43,28 @@ _cast_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), PART.get('
 CAST = json.load(open(_cast_path, encoding='utf-8')) if os.path.exists(_cast_path) and PART.get('cast', True) else None
 if CAST and not pic('cast/' + CAST['people'][0]['sheets'][0][0]): CAST = None
 
+# opening note before chapter one and Damun's ledger at the end of some chapters (tools/extra1.json, Part One only)
+_extra = PART.get('extra_file', None if PART else 'extra1.json')
+_extra_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), _extra) if _extra else ''
+EXTRA = json.load(open(_extra_path, encoding='utf-8')) if _extra and os.path.exists(_extra_path) else {}
+INTRO = EXTRA.get('intro')
+def ledger_entry(e):
+    h = f'<h3>{esc(e["head"])}</h3>'
+    if 'text' in e: h += f'<p>{esc(e["text"])}</p>'
+    if 'note' in e: h += f'<p class="by">{esc(e["note"])}</p>'
+    if 'lines' in e: h += ''.join(f'<p class="ln">{esc(x)}</p>' for x in e['lines'])
+    if 'list' in e: h += '<dl>' + ''.join(f'<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>' for a, b in e['list']) + '</dl>'
+    if 'table' in e:
+        t = e['table']
+        cell = lambda v, cut: f'<td><s>{esc(v)}</s></td>' if cut and v else f'<td>{esc(v)}</td>'
+        h += ('<table><thead><tr>' + ''.join(f'<th scope="col">{esc(c)}</th>' for c in t['cols']) + '</tr></thead><tbody>'
+              + ''.join('<tr>' + ''.join(cell(v, i in t['struck'] and (k == 0 or len(row) > 2)) for k, v in enumerate(row)) + '</tr>' for i, row in enumerate(t['rows'])) + '</tbody></table>')
+    return f'<div class="le">{h}</div>'
+def ledger(n):
+    es = EXTRA.get('ledger', {}).get(str(n))
+    if not es: return ''
+    return f'<aside class="ledger" aria-label="{esc(EXTRA["ledger_title"])}"><p class="lt">{esc(EXTRA["ledger_title"])}</p>' + ''.join(map(ledger_entry, es)) + '</aside>'
+
 total = sum(len(i[1]) for c in chapters for i in c['items'] if i[0] != 'brk')
 _gz_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'giscus.json')
 GISCUS = json.load(open(_gz_path, encoding='utf-8')) if os.path.exists(_gz_path) else None
@@ -50,6 +72,8 @@ GISCUS = json.load(open(_gz_path, encoding='utf-8')) if os.path.exists(_gz_path)
 toc_items = ''.join(
     f'<li><a href="#ch{c["n"]}" data-ch="{c["n"]}"><span class="tn">{c["n"]}</span>'
     f'<span class="tt">{esc(c["title"])}</span></a></li>' for c in chapters)
+if INTRO:
+    toc_items = '<li><a href="#intro" data-go="intro"><span class="tn"></span><span class="tt">소개 글</span></a></li>' + toc_items
 if CAST:
     toc_items += '<li><a href="#cast" data-go="cast"><span class="tn">부록</span><span class="tt">인물 소개</span></a></li>'
     if CAST.get('crests'): toc_items += '<li><a href="#crests" data-go="crests"><span class="tn">부록</span><span class="tt">오계 문장</span></a></li>'
@@ -59,6 +83,10 @@ if GISCUS:
     toc_items += '<li><a href="#talk" data-go="talk"><span class="tn">댓글</span><span class="tt">읽은 이야기 남기기</span></a></li>'
 
 parts = []
+if INTRO:
+    parts.append('<section class="appx intro" id="intro" aria-label="소개 글">'
+                 + ''.join('<div>' + ''.join(f'<p>{esc(x)}</p>' for x in g) + '</div>' for g in INTRO)
+                 + f'<a class="next" href="#ch{chapters[0]["n"]}"><span>첫 장</span><b>{chapters[0]["n"]}장 · {esc(chapters[0]["title"])}</b></a></section>')
 for idx, c in enumerate(chapters):
     n = c['n']
     body = []
@@ -72,8 +100,9 @@ for idx, c in enumerate(chapters):
         end = (f'<a class="next" href="#ch{nxt["n"]}"><span>다음 장</span>'
                f'<b>{nxt["n"]}장 · {esc(nxt["title"])}</b></a>')
     else:
-        end = (f'<p class="fin">{esc(FIN)}</p>' + (f'<a class="next" href="{AFTER[0]}"><span>다음 이야기</span><b>{esc(AFTER[1])}</b></a>' if AFTER else '')
+        end = (f'<p class="fin">{esc(FIN)}</p>' + ledger(n) + (f'<a class="next" href="{AFTER[0]}"><span>다음 이야기</span><b>{esc(AFTER[1])}</b></a>' if AFTER else '')
                + ('<a class="talkgo" href="#talk">댓글 남기기</a>' if GISCUS else ''))
+    if nxt: body.append(ledger(n))
     parts.append(
         f'<section class="ch" id="ch{n}" data-ch="{n}" data-title="{esc(c["title"])}">'
         f'<header><p class="chn">{n}장</p><h2>{esc(c["title"])}</h2></header>'
@@ -292,6 +321,27 @@ a {{ color:inherit; }}
 .next {{ display:flex; flex-direction:column; gap:2px; padding:18px 20px; border:1px solid var(--rule); border-radius:12px; background:var(--sheet); text-decoration:none; }}
 .next span {{ font-family:var(--ui); font-size:13px; color:var(--soft); }}
 .next b {{ font-family:var(--display); font-weight:800; font-size:calc(var(--fs) * 1.1); }}
+/* Damun's ledger: his notes, set apart from the story by rules and the small red heading */
+.ledger {{ margin:3.4em 0 1em; padding:18px 0 20px; border-top:2px solid var(--ink); border-bottom:2px solid var(--ink); }}
+.chend .ledger {{ margin:0 0 2.4em; }}
+.ch .ledger p {{ margin:0; font-size:calc(var(--fs) * .92); line-height:1.8; }}
+.ch .ledger .lt {{ font:700 13px/1.4 var(--ui); color:var(--accent); margin-bottom:12px; }}
+.ledger h3 {{ font-family:var(--display); font-weight:800; font-size:calc(var(--fs) * 1.05); line-height:1.5; margin:0 0 2px; }}
+.ledger .le + .le {{ margin-top:16px; padding-top:16px; border-top:1px solid var(--rule); }}
+.ch .ledger .by {{ font:13px/1.5 var(--ui); color:var(--soft); margin-bottom:12px; }}
+.ch .ledger .ln {{ border-top:1px solid var(--rule); padding:7px 0; }}
+.ledger dl {{ margin:0; }}
+.ledger dl div {{ display:flex; gap:14px; border-top:1px solid var(--rule); padding:6px 0; }}
+.ledger dt {{ flex:none; width:5em; font:600 14px/2 var(--ui); color:var(--soft); }}
+.ledger dd {{ margin:0; font-size:calc(var(--fs) * .92); line-height:1.8; }}
+.ledger table {{ width:100%; border-collapse:collapse; }}
+.ledger th {{ font:600 13px/1.4 var(--ui); color:var(--soft); text-align:left; padding:4px 8px 6px 0; vertical-align:bottom; }}
+.ledger td {{ font-size:calc(var(--fs) * .92); line-height:1.6; border-top:1px solid var(--rule); padding:7px 8px 7px 0; vertical-align:top; }}
+.ledger s {{ text-decoration-thickness:2px; }}
+.intro {{ padding-bottom:4em; }}
+.intro div {{ margin:0 0 1.9em; }}
+.intro p {{ margin:0 0 .35em; }}
+.intro .next {{ margin-top:3em; }}
 .lang {{ font:600 13px var(--ui); color:var(--soft); margin-top:10px; }}
 .talkgo {{ display:block; width:max-content; margin:-1.5em auto 3em; font-family:var(--ui, sans-serif); font-size:.95em; color:inherit; opacity:.75; text-underline-offset:4px; }}
 .talknote {{ opacity:.8; font-size:.95em; }}
@@ -354,7 +404,7 @@ a {{ color:inherit; }}
     {COVER_HTML}
     {f'<p class="line">' + esc(LINE).replace('화살로, ', '화살로,<br>') + '</p>' if LINE else ''}
     <div class="go">
-      <a class="pill solid" id="resumeBtn" href="#ch1">처음부터 읽기</a>
+      <a class="pill solid" id="resumeBtn" href="{'#intro' if INTRO else '#ch1'}">처음부터 읽기</a>
       <button class="pill" id="tocBtn2" type="button">목차</button>
     </div>
     <p class="meta">{AUTHOR} 지음 · {len(chapters)}장 · 약 {round(total/10000)}만 자</p>
@@ -521,7 +571,7 @@ a {{ color:inherit; }}
     lastY = y;
     var h = document.documentElement.scrollHeight - window.innerHeight; prog.style.width = (h>0 ? (y/h*100) : 0) + '%';
     var id = currentPara(), ch = chOf(id);
-    var APPX = {{maps:'부록 · 지도', cast:'부록 · 인물 소개', crests:'부록 · 오계 문장', talk:'댓글'}};
+    var APPX = {{intro:'소개 글', maps:'부록 · 지도', cast:'부록 · 인물 소개', crests:'부록 · 오계 문장', talk:'댓글'}};
     where.textContent = APPX[id] ? APPX[id] : ch ? (ch + '장 · ' + TITLES[ch]) : '{TITLE}';
     if (!restoring && ch && id !== lastSaved) {{ lastSaved = id; LS.set(KEY + '-pos', id); if (ch > maxRead) {{ maxRead = ch; LS.set(KEY + '-max', ch); }} paintToc(ch); }}
     ticking=false;
@@ -541,6 +591,9 @@ a {{ color:inherit; }}
     window.scrollTo({{top: t.getBoundingClientRect().top + window.scrollY - barH() - 8}}); lastY = window.scrollY; }});
 
   /* in-page links (다음 장, 처음부터) */
+  document.addEventListener('click', function(e){{ var a=e.target.closest('a[href="#intro"]'); if (!a || a.closest('.toc') || !$('intro')) return; e.preventDefault();
+    if (P && P.mode()==='page') {{ P.openSection('intro', 0); return; }}
+    window.scrollTo({{top: $('intro').getBoundingClientRect().top + window.scrollY - barH() + 40}}); lastY = window.scrollY; bar.classList.remove('hide'); }});
   document.addEventListener('click', function(e){{ var a=e.target.closest('a[href^="#ch"]'); if (!a || a.closest('.toc')) return; e.preventDefault(); goChapter(+a.getAttribute('href').slice(3)); }});
 
   /* start: a chapter link (#ch12) wins, then the saved place */

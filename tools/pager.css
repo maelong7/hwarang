@@ -9,6 +9,7 @@ html.pgopen, html.pgopen body { overflow:hidden; }
 .pcol { position:absolute; top:0; margin:0; padding:0 !important; border:0 !important; column-fill:auto; }
 .pcol p { orphans:2; widows:2; }
 .pcol .ch-h, .pcol header, .pcol figure, .pcol .next, .pcol .crest, .pcol .pc dl div { break-inside:avoid; }
+.pcol .ledger, .pcol .le { break-inside:avoid; }
 .pcol img { width:auto !important; max-width:100%; max-height:calc(var(--ph, 600px) - 3.5em); margin-left:auto; margin-right:auto; }
 .pcol .creststrip img, .pcol .crestgrid img { max-height:none; width:100% !important; }
 .psheet { position:absolute; inset:0; background:var(--paper); overflow:hidden; will-change:transform, clip-path; }

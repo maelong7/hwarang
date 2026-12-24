@@ -7,7 +7,7 @@
     var anim = LS.get('hrhs-anim') || (reduce ? 'none' : 'book');
     var secs = [].slice.call(document.querySelectorAll('main > section.ch, main > section.appx'));
     var cur = -1, page = 0, pages = 1, map = [], G = null, busy = false, open = false;
-    var NAMES = {maps:'부록 · 지도', cast:'부록 · 인물 소개', crests:'부록 · 오계 문장', talk:'댓글'};
+    var NAMES = {intro:'소개 글', maps:'부록 · 지도', cast:'부록 · 인물 소개', crests:'부록 · 오계 문장', talk:'댓글'};
 
     function secIdx(id){ for (var i=0;i<secs.length;i++) if (secs[i].id===id) return i; return -1; }
     function titleOf(i){ var s=secs[i]; if (!s) return ''; if (NAMES[s.id]) return NAMES[s.id]; var n=+s.getAttribute('data-ch'); return n + '장 · ' + TITLES[n]; }
